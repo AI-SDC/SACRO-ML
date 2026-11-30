@@ -401,13 +401,20 @@ class StructuralAttack(Attack):
         if not target.has_model():
             logger.info("target.model.model is missing, cannot proceed")
             return False
+
         logger.info("Class of module is %s ", type(target.model.model))
+
         if (
             target.has_model()
             and isinstance(target.model.model, BaseEstimator | torch.nn.Module)
             and target.has_data()
+        ) or (
+            target.has_model()
+            and target.has_feats()
+            and target.get_task() == ModelTask.PREPROCESSOR
         ):
             return True
+
         logger.info("WARNING: StructuralAttack requires a loadable model and data.")
         return False
 
@@ -450,15 +457,18 @@ class StructuralAttack(Attack):
         eqclass_probas, eqclass_inv_indices, eqclass_counts = (
             self._calculate_equivalence_classes()
         )
+
         # check shapes are sane
         num_eqclasses, num_outputs = eqclass_probas.shape
         assert len(eqclass_counts) == num_eqclasses
-        num_samples = target.y_train.shape[0]
-        assert len(eqclass_inv_indices) == num_samples
+
+        if target.get_task() == ModelTask.REGRESSOR:
+            num_samples = target.y_train.shape[0]
+            assert len(eqclass_inv_indices) == num_samples
 
         # Run different risk assessments, some just return  global value
 
-        if target.model.model_task == ModelTask.REGRESSOR:
+        if target.get_task() in (ModelTask.REGRESSOR, ModelTask.PREPROCESSOR):
             test_acc, train_acc = None, None
         else:
             test_acc = target.model.score(target.X_test, target.y_test)
@@ -474,7 +484,7 @@ class StructuralAttack(Attack):
         dof_risk = self._assess_dof_risk()
 
         unnecessary_risk = None
-        if target.model.model_task == ModelTask.CLASSIFIER:
+        if target.get_task() == ModelTask.CLASSIFIER:
             unnecessary_risk = get_unnecessary_risk(model)
 
         # Run assessments that return global value and one for each training record
@@ -482,7 +492,7 @@ class StructuralAttack(Attack):
             eqclass_inv_indices, eqclass_counts
         )
 
-        if target.model.model_task == ModelTask.REGRESSOR:
+        if target.get_task() == ModelTask.REGRESSOR:
             global_cd, global_small = None, None
             record_level_cd = [None] * num_samples
             record_level_small = [None] * num_samples
@@ -554,12 +564,12 @@ class StructuralAttack(Attack):
         n_samples = self.target.X_train.shape[0]
 
         model: BaseEstimator | torch.nn.Module = self.target.model.model
-        if self.target.model.model_task == ModelTask.REGRESSOR:
+        if self.target.get_task() == ModelTask.REGRESSOR:
             model, _ = utils.unwrap_model(model)
 
         n_params = get_model_param_count(model)
 
-        if self.target.model.model_task == ModelTask.REGRESSOR and n_params == 0:
+        if self.target.get_task() == ModelTask.REGRESSOR and n_params == 0:
             return None
 
         if n_params < n_features:
@@ -686,7 +696,7 @@ class StructuralAttack(Attack):
 
         # get prediction probabilities for each leaf
         # this means equiv_classes may not be unique in this case (e.g. XOR problem)
-        if self.target.model.model_task == ModelTask.REGRESSOR:
+        if self.target.get_task() == ModelTask.REGRESSOR:
             equiv_classes = self.target.model.predict(
                 self.target.X_train[indices]
             ).reshape(len(indices), -1)
@@ -698,10 +708,12 @@ class StructuralAttack(Attack):
 
     def _get_equivalence_classes_from_probas(self) -> tuple:
         """Get equivalence classes based on predicted probabilities."""
-        if self.target.model.model_task == ModelTask.REGRESSOR:
+        if self.target.get_task() == ModelTask.REGRESSOR:
             y_probs = self.target.model.predict(self.target.X_train).reshape(
                 len(self.target.X_train), -1
             )
+        elif self.target.get_task() == ModelTask.PREPROCESSOR:
+            y_probs = self.target.model.transform(self.target.X_train)
         else:
             y_probs = self.target.model.predict_proba(self.target.X_train)
         return np.unique(y_probs, axis=0, return_inverse=True, return_counts=True)
@@ -722,7 +734,7 @@ class StructuralAttack(Attack):
         self.metadata["attack_params"].update(attack_specific_output)
         if self.results:
             self.metadata["global_metrics"] = asdict(self.results)
-            if self.target.model.model_task == ModelTask.REGRESSOR:
+            if self.target.get_task() == ModelTask.REGRESSOR:
                 metrics = self.metadata["global_metrics"]
                 for split in ("train", "test"):
                     metrics.pop(f"{split}_acc")

@@ -73,7 +73,10 @@ def test_sklearn_pca() -> None:
     # Test structural attack
     attack = StructuralAttack(output_dir=output_dir)
     output = attack.attack(target)
-    assert not output
+    assert output
+
+    metrics = output["attack_experiment_logger"]["attack_instance_logger"]["instance_0"]
+    assert metrics["generalisation_gap"] == pytest.approx(0.1, abs=0.01)
 
     # Test attribute attack
     attack = AttributeAttack(n_cpu=2, output_dir=output_dir)

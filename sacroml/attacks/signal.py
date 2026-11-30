@@ -56,7 +56,7 @@ def _regression_log_mse(model: Model, X: np.ndarray, y: np.ndarray) -> np.ndarra
 
 def _preprocessor_log_mse(model: Model, X: np.ndarray, _: None) -> np.ndarray:
     """Return reconstruction-MSE signals, with larger values for smaller errors."""
-    recons = model.model.inverse_transform(model.model.transform(X))
+    recons = model.inverse_transform(model.transform(X))
     return -np.log(np.mean((X - recons) ** 2, axis=1) + EPS)
 
 

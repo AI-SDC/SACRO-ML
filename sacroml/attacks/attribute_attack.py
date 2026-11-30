@@ -55,15 +55,17 @@ class AttributeAttack(Attack):
     @classmethod
     def attackable(cls, target: Target) -> bool:  # pragma: no cover
         """Return whether a target can be assessed with AttributeAttack."""
-        can_attack: bool = True
+        if target.get_task() == ModelTask.PREPROCESSOR:
+            logger.info("WARNING: AttributeAttack not implemented for PREPROCESSOR.")
+            return False
 
         if target.n_features < 1 or not target.has_data() or not target.has_raw_data():
             logger.info("WARNING: AttributeAttack requires features to be defined.")
-            can_attack = False
+            return False
 
         if not target.has_model():
             logger.info("WARNING: AttributeAttack requires a loadable model.")
-            can_attack = False
+            return False
 
         required_methods: list[str] = ["predict_proba", "predict"]
         for method in required_methods:
@@ -71,9 +73,9 @@ class AttributeAttack(Attack):
                 logger.info(
                     "WARNING: AttributeAttack requires model with: %s()", method
                 )
-                can_attack = False
+                return False
 
-        return can_attack
+        return True
 
     def _attack(self, target: Target) -> dict:
         """Run attribute inference attack.
@@ -551,7 +553,7 @@ def _get_bounds_risk_for_sample(
             feat_n=feat_n,
         )
 
-    raise ValueError(f"Cannot compute bounds risk for {target_model.model.model_task}")
+    raise ValueError(f"Cannot compute bounds risk for {target_model.model_task}")
 
 
 def _get_classification_bounds_risk(

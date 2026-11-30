@@ -95,16 +95,18 @@ class SklearnModel(Model):
         float
             Model generalisation gap (test error - train error).
         """
-        if hasattr(self.model, "score"):
+        model = self.model
+
+        if hasattr(model, "score"):
             try:
-                if self.model_task == ModelTask.REGRESSOR:
+                if self.model_task in (ModelTask.REGRESSOR, ModelTask.PREPROCESSOR):
                     return float(
                         np.mean(self.get_losses(X_test, y_test))
                         - np.mean(self.get_losses(X_train, y_train))
                     )
 
-                train = self.model.score(X_train, y_train)
-                test = self.model.score(X_test, y_test)
+                train = model.score(X_train, y_train)
+                test = model.score(X_test, y_test)
                 return (1.0 - test) - (1.0 - train)
 
             except sklearn.exceptions.NotFittedError:  # pragma: no cover
@@ -112,35 +114,40 @@ class SklearnModel(Model):
 
         return np.nan  # pragma: no cover
 
-    def get_losses(self, data: np.ndarray, labels: np.ndarray) -> np.array:
+    def get_losses(self, X: np.ndarray, y: np.ndarray) -> np.array:
         """Return the losses for a given set of samples.
 
         Parameters
         ----------
-        data : np.ndarray
+        X : np.ndarray
             Features of the records for whicgh losses are required
-        labels : np.ndarray
+        y : np.ndarray
             Actual labels
 
         Returns
         -------
         np.array
-            Per-record MSE averaged across regression outputs, or
-            1.0 minus the correct-label probability for classification.
+            Per-record MSE for regressors,
+            1.0 minus the correct-label probability for classifiers,
+            or reconstruction MSE for preprocessors.
         """
         if self.model_task == ModelTask.REGRESSOR:
-            predictions = np.asarray(self.predict(data)).reshape(len(data), -1)
-            labels = np.asarray(labels).reshape(len(data), -1)
+            predictions = np.asarray(self.predict(X)).reshape(len(X), -1)
+            labels = np.asarray(y).reshape(len(X), -1)
             return np.mean((predictions - labels) ** 2, axis=1)
 
         if self.model_task == ModelTask.CLASSIFIER:
-            labelidxs = self.get_label_indices(labels)
-            numrows = len(data)
-            allprobs = self.model.predict_proba(data)
+            labelidxs = self.get_label_indices(y)
+            numrows = len(X)
+            allprobs = self.model.predict_proba(X)
             losses = np.zeros(numrows)
             for i in range(numrows):
                 losses[i] = 1.0 - allprobs[i, labelidxs[i]]
             return losses
+
+        if self.model_task == ModelTask.PREPROCESSOR:
+            recons = self.model.inverse_transform(self.model.transform(X))
+            return np.mean((X - recons) ** 2, axis=1)
 
         raise ValueError(f"Unsupported 'model_task': '{self.model_task}'")
 
@@ -160,6 +167,36 @@ class SklearnModel(Model):
             Model score.
         """
         return self.model.score(X, y)
+
+    def transform(self, X: np.ndarray) -> np.ndarray:
+        """Return the transformed data.
+
+        Parameters
+        ----------
+        X : np.ndarray
+            Data to be transformed.
+
+        Returns
+        -------
+        np.ndarray
+            Transformed data.
+        """
+        return self.model.transform(X)
+
+    def inverse_transform(self, X: np.ndarray) -> np.ndarray:
+        """Return the inverse transformed data.
+
+        Parameters
+        ----------
+        X : np.ndarray
+            Data to be transformed.
+
+        Returns
+        -------
+        np.ndarray
+            Inverse transformed data.
+        """
+        return self.model.inverse_transform(X)
 
     def predict(self, X: np.ndarray) -> np.ndarray:
         """Return the model predictions for a set of samples.

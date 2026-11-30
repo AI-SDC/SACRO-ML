@@ -196,10 +196,18 @@ class WorstCaseAttack(Attack):
             target.has_model()
             and target.has_data()
             and all(hasattr(target.model, method) for method in required_methods)
-            and target.model.model_task in (ModelTask.REGRESSOR, ModelTask.CLASSIFIER)
+            and target.get_task() in (ModelTask.REGRESSOR, ModelTask.CLASSIFIER)
         ) or target.has_probas():
             return True
-        logger.info("WARNING: WorstCaseAttack requires more Target details.")
+
+        if target.get_task() == ModelTask.PREPROCESSOR:
+            logger.info(
+                "WARNING: WorstCaseAttack does not support PREPROCESSOR."
+                " ThresholdAttack or LIRAAttack are more appropriate."
+            )
+        else:
+            logger.info("WARNING: WorstCaseAttack requires more Target details.")
+
         return False
 
     def _attack(self, target: Target) -> dict:
