@@ -8,6 +8,8 @@ import os
 from unittest.mock import patch, Mock, call
 import pytest
 from sacroml.reporting import Report
+from sacroml.reporting.models import ReportMetric, ReportResult, ReportParameter, ReportParameterInstance
+from sacroml.reporting.models import ReportInstance, ReportAttackCategory, ReportAttackType, ReportExperiment
 from types import SimpleNamespace
 
 @pytest.fixture(name="dummy_report_setup")
@@ -578,3 +580,136 @@ class TestReporting:
         )
 
         assert result == "<html>report</html>"
+
+class TestModels:
+    def test_report_metric(self):
+        test_metric = ReportMetric(name="TPR",
+                                    label="True Positive Rate",
+                                      description="Fraction of true members correctly identified.",
+                                        units=None,
+                                          higher_is_better=True,
+                                            category="performance",
+                                              typical_range=[0.0,1.0],
+                                                notes=None,
+                                                    allowed_aggregations=["mean","min","max","stddev","var"])
+        assert test_metric.__str__() == "ReportMetric: True Positive Rate"
+        assert test_metric.__repr__() == "ReportMetric(name='TPR', label='True Positive Rate', description='Fraction of true members correctly identified.', units='None', higher_is_better=True, category='performance', typical_range='[0.0, 1.0]')"
+
+    def test_report_result_scalar(self):
+        mock_metric = Mock(name="metric", spec=ReportMetric)
+        mock_metric.__repr__ = lambda x: "TPR"
+        test_result = ReportResult(mock_metric, 0.975)
+        assert test_result.is_aggregate() == False
+        assert test_result.is_scalar() == True
+        assert test_result.is_sequence() == False
+        assert test_result.__repr__() == "ReportResult(metric='TPR', value='0.975')"
+
+    def test_report_result_aggregate(self):
+        mock_metric = Mock(name="metric", spec=ReportMetric)
+        mock_metric.__repr__ = lambda x: "TPR"
+        test_result = ReportResult(mock_metric, {"mean": 0.975})
+        assert test_result.is_aggregate() == True
+        assert test_result.is_scalar() == False
+        assert test_result.is_sequence() == False
+        assert test_result.__repr__() == "ReportResult(metric='TPR', value='{'mean': 0.975}')"
+
+    def test_report_result_sequence(self):
+        mock_metric = Mock(name="metric", spec=ReportMetric)
+        mock_metric.__repr__ = lambda x: "TPR"
+        test_result = ReportResult(mock_metric, [0,0.1,0.2])
+        assert test_result.is_aggregate() == False
+        assert test_result.is_scalar() == False
+        assert test_result.is_sequence() == True
+        assert test_result.__repr__() == "ReportResult(metric='TPR', value='[0, 0.1, 0.2]')"
+
+    def test_report_parameter(self):
+        test_parameter = ReportParameter("n_dummy_reps", "Number of dummy repetitions", "Number of dummy or null repetitions used for baseline estimation.")
+        assert test_parameter.__str__() == "ReportParameter: Number of dummy repetitions"
+        assert test_parameter.__repr__() == "ReportParameter(name='n_dummy_reps', label='Number of dummy repetitions', description='Number of dummy or null repetitions used for baseline estimation.')"
+
+    def test_report_parameter_instance(self):
+        mock_param = Mock(name="parameter", spec=ReportParameter)
+        mock_param.__repr__ = lambda x: "n_dummy_reps"
+        test_param_instance = ReportParameterInstance(mock_param, 1)
+        assert test_param_instance.__repr__() == "ReportParameterInstance(parameter='n_dummy_reps', value='1')"
+
+    def test_report_instance(self):
+        mock_result = Mock(name="result", spec=ReportResult)
+        mock_result.__repr__ = lambda x: "0.975"
+        test_instance = ReportInstance(id="instance_7", number=7, results={"TPR":mock_result})
+        assert test_instance.__repr__() == "ReportInstance(id='instance_7', number=7, results={'TPR': 0.975})"
+
+    def test_report_attack_category(self):
+        test_category = ReportAttackCategory(name="structural", label="Structural Attack", description="Attacks exploiting deterministic or structural properties of the target model.", order=0)
+        assert test_category.__repr__() == "ReportAttackCategory(name='structural', label='Structural Attack', description='Attacks exploiting deterministic or structural properties of the target model.', order=0)"
+        
+    def test_report_attack_type(self):
+        mock_cat = Mock(spec=ReportAttackCategory)
+        mock_cat.__repr__ = lambda x: "Probablistic"
+        mock_param = Mock(spec=ReportParameter)
+        mock_param.__repr__ = lambda x: "n_dummy_reps"
+        mock_metric = Mock(spec=ReportMetric)
+        mock_metric.__repr__ = lambda x: "TPR"
+        test_attack_type = ReportAttackType(name="WorstCase attack",
+                                             label="Worst Case Membership Inference Attack",
+                                             description= "Assumes the attacker has maximal auxiliary knowledge.",
+                                               category=mock_cat,
+                                                 parameters = {"n_reps":mock_param},
+                                                   key_metrics={"TPR":mock_metric}
+                                               )
+
+        assert test_attack_type.__str__() == "ReportAttackType: Worst Case Membership Inference Attack"
+        assert test_attack_type.__repr__() == "ReportAttackType(name='WorstCase attack', label='Worst Case Membership Inference Attack', description='Assumes the attacker has maximal auxiliary knowledge.', category='Probablistic', parameters=['n_reps'], key_metrics=['TPR'])"
+
+
+    def test_report_experiment(self):
+        mock_attack_type = Mock(spec=ReportAttackType)
+        mock_attack_type.__repr__ = lambda x: "WorstCase attack"
+        mock_key_metric = Mock()
+        mock_key_metric.allowed_aggregations = ["mean", "var", "min", "max"]
+        mock_attack_type.key_metrics = {"TPR":mock_key_metric}
+        mock_param = Mock(spec=ReportParameterInstance)
+        mock_param.__repr__ = lambda x: "10"
+        mock_instance = Mock(spec=ReportInstance)
+        mock_instance.__repr__ = lambda x: "instance 0"
+        mock_result = Mock()
+        mock_result.value = 0.975
+        mock_instance.results = {"TPR":mock_result}
+        mock_metric = Mock(spec=ReportResult)
+        mock_metric.__repr__ = lambda x: "n_sig_auc_p_vals"
+        test_experiment = ReportExperiment(id="WorstCase attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9",
+                                            log_time="06/01/2026 17:04:06", 
+                                            attack_type=mock_attack_type,
+                                              description=None,
+                                              parameters={"n_reps": mock_param},
+                                              instances={"instance_0": mock_instance},
+                                              global_metrics={"n_sig_auc_p_vals":mock_metric})
+        
+        assert test_experiment.aggregate_metrics['TPR'].value == {'mean': 0.975, 'max': 0.975, 'min': 0.975, 'var': 0.0}
+        assert test_experiment.visualisations == []
+        assert test_experiment.instance_results('TPR') == [0.975]
+        assert test_experiment.instance_metric_keys() == ['TPR']
+
+    def test_report_experiment_no_instances(self):
+        mock_attack_type = Mock(spec=ReportAttackType)
+        mock_attack_type.__repr__ = lambda x: "WorstCase attack"
+        mock_key_metric = Mock()
+        mock_key_metric.allowed_aggregations = ["mean", "var", "min", "max"]
+        mock_attack_type.key_metrics = {"TPR":mock_key_metric}
+        mock_param = Mock(spec=ReportParameterInstance)
+        mock_param.__repr__ = lambda x: "10"
+        mock_metric = Mock(spec=ReportResult)
+        mock_metric.__repr__ = lambda x: "n_sig_auc_p_vals"
+        test_experiment = ReportExperiment(id="WorstCase attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9",
+                                            log_time="06/01/2026 17:04:06", 
+                                            attack_type=mock_attack_type,
+                                              description=None,
+                                              parameters={"n_reps": mock_param},
+                                              instances={},
+                                              global_metrics={"n_sig_auc_p_vals":mock_metric})
+        
+        assert test_experiment.aggregate_metrics == {}
+        assert test_experiment.visualisations == []
+        assert test_experiment.instance_results('TPR') == []
+        assert test_experiment.instance_metric_keys() == []
+
