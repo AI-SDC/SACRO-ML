@@ -127,7 +127,7 @@ def main():
     # Researcher can check for themselves whether their model passes individual
     # disclosure checks.Leave this code as-is for output disclosure checking.
     print("==========> first running attacks explicitly via run_attack()")
-    for attack_name in ["worst_case", "attribute", "lira"]:
+    for attack_name in ["classifier", "attribute", "lira"]:
         print(f"===> running {attack_name} attack directly")
         metadata = model.run_attack(target, attack_name, save_directory)
         logging.info("metadata is:")

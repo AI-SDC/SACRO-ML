@@ -1,4 +1,4 @@
-"""Benchmark QMIA, WorstCase, and LiRA across configurable scenarios.
+"""Benchmark QMIA, ClassifierAttack, and LiRA across configurable scenarios.
 
 Compares QMIA against existing MIA attacks across synthetic and sklearn
 datasets. Outputs comparison tables to stdout and/or structured JSON for
@@ -10,7 +10,7 @@ Usage:
     python benchmark_qmia.py --output both            # stdout + JSON
     python benchmark_qmia.py --dataset-source sklearn # use sklearn datasets
     python benchmark_qmia.py --scenarios-json scenarios.json
-    python benchmark_qmia.py --include-worstcase      # also benchmark WorstCase
+    python benchmark_qmia.py --include-classifier      # also benchmark ClassifierAttack
 """
 
 from __future__ import annotations
@@ -33,10 +33,10 @@ from sklearn.datasets import load_breast_cancer, load_wine, make_classification
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 
+from sacroml.attacks.classifier_attack import ClassifierAttack
 from sacroml.attacks.likelihood_attack import LIRAAttack
 from sacroml.attacks.qmia_attack import QMIAAttack
 from sacroml.attacks.target import Target
-from sacroml.attacks.worst_case_attack import WorstCaseAttack
 
 logging.disable(logging.CRITICAL)
 warnings.filterwarnings("ignore")
@@ -314,7 +314,7 @@ def _write_outputs(
             "qmia_alpha": args.qmia_alpha,
             "qmia_max_iter": args.qmia_max_iter,
             "lira_shadow_models": args.lira_shadow_models,
-            "include_worstcase": args.include_worstcase,
+            "include_classifier": args.include_classifier,
         },
         "scenarios": [asdict(s) for s in scenarios],
         "results": rows,
@@ -375,9 +375,9 @@ def parse_args() -> argparse.Namespace:
         help='Comma-separated list of LiRA shadow-model counts, e.g. "10,50,100".',
     )
     parser.add_argument(
-        "--include-worstcase",
+        "--include-classifier",
         action="store_true",
-        help="Also benchmark WorstCaseAttack.",
+        help="Also benchmark ClassifierAttack.",
     )
     parser.add_argument("--rf-estimators", type=int, default=50)
     parser.add_argument("--test-size", type=float, default=0.4)
@@ -448,13 +448,13 @@ def _benchmark_case(
             target,
         )
     ]
-    if args.include_worstcase:
+    if args.include_classifier:
         rows.append(
             _run_attack(
                 case_name,
-                "worstcase",
-                WorstCaseAttack(
-                    output_dir=str(temp_base / f"{case_name}_worstcase"),
+                "classifier",
+                ClassifierAttack(
+                    output_dir=str(temp_base / f"{case_name}_classifier"),
                     write_report=False,
                     n_reps=3,
                 ),

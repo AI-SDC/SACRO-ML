@@ -405,7 +405,7 @@ def _roc_plot(metrics: dict, save_name: str) -> None:
 
 
 def create_mia_report(attack_output: dict) -> FPDF:
-    """Make a worst case membership inference report.
+    """Make a ClassifierAttack membership inference report.
 
     Parameters
     ----------
@@ -439,7 +439,7 @@ def create_mia_report(attack_output: dict) -> FPDF:
     pdf = FPDF()
     pdf.add_page()
     pdf.set_xy(0, 0)
-    title(pdf, "WorstCase MIA attack result report")
+    title(pdf, "ClassifierAttack MIA result report")
     subtitle(pdf, "Introduction")
     line(pdf, INTRODUCTION)
     subtitle(pdf, "Experiment summary")

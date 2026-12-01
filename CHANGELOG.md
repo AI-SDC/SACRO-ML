@@ -30,7 +30,7 @@ Changes:
 *   Feat: Add `InstanceBasedAttack`: instance-based attack for data leakage in SVM/kNN models ([#431](https://github.com/AI-SDC/SACRO-ML/pull/431))
 *   Feat: Add `QMIAAttack`: quantile regression membership inference attack ([#435](https://github.com/AI-SDC/SACRO-ML/pull/435))
 *   Feat: Add `MetaAttack`: aggregate vulnerability across multiple privacy attacks (LiRA, QMIA, Structural) ([#441](https://github.com/AI-SDC/SACRO-ML/pull/441))
-*   Feat: Add record-level vulnerability support to `WorstCaseAttack` for `report_individual` option ([#461](https://github.com/AI-SDC/SACRO-ML/pull/461))
+*   Feat: Add record-level vulnerability support to `ClassifierAttack` for `report_individual` option ([#461](https://github.com/AI-SDC/SACRO-ML/pull/461))
 *   Feat: Add support for capturing PyTorch `batch_size` as an optional `Target` parameter ([#453](https://github.com/AI-SDC/SACRO-ML/pull/453))
 *   Feat: Improve the clarity of record-level vulnerability plots for LiRA ([#467](https://github.com/AI-SDC/SACRO-ML/pull/467))
 *   Feat: Add JSON attack report array serialisation to npz files ([#440](https://github.com/AI-SDC/SACRO-ML/pull/440))

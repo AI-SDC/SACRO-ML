@@ -13,10 +13,10 @@ Key components of JSON output across attacks will be::
     metadata: standardised variables related to a specific attack type
     attack_experiment_logger: Attack experiment logger - maintains instances of metrics computed across iterations
 
-Worst-Case Attack
------------------
+ClassifierAttack
+----------------
 
-A worst case attack will have the following components in a metadata component of JSON output.
+A `ClassifierAttack` will have the following components in a metadata component of JSON output.
 
 metadata::
 
@@ -38,7 +38,7 @@ metadata::
         n_sig_pdif_vals: Number of significant pdif given a p_thresh value
         n_sig_pdif_vals_corrected: Number of significant p values given a p_thresh value given applying testing corrections
 
-A worst case attack will have experiment logger and baseline (dummy) experiments logger which is unique to worst case attack only.
+A `ClassifierAttack` will have experiment logger and baseline (dummy) experiments logger which is unique to this attack only.
 
 attack_experiment_logger::
 
@@ -80,7 +80,7 @@ dummy_attack_experiments_logger::
     dummy_attack_metrics_experiment_n: n will be n_dummy_reps-1 representing iterations of attacks
         ...
 
-Example JSON output for worst case attack is accessible from :download:`link <report_example_worstcase.json>`
+Example JSON output for `ClassifierAttack` is accessible from :download:`link <report_example_classifier.json>`
 
 LiRA Attack
 -----------

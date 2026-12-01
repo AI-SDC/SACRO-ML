@@ -33,7 +33,7 @@ class ThresholdAttack(Attack):
         write_report: bool = True,
         signal: str = "default",
     ) -> None:
-        """Construct an object to execute a worst case attack.
+        """Construct an object to execute a threshold attack.
 
         Parameters
         ----------

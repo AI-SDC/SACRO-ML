@@ -42,7 +42,7 @@ folders = [
     "output_pca",
     "output_pytorch",
     "output_sklearn",
-    "output_worstcase",
+    "output_classifier",
     "outputs_factory",
     "outputs_lira",
     "outputs_multiple_attacks",
@@ -63,8 +63,8 @@ folders = [
     "test_output_sa",
     "test_output_lira_predictions_only",
     "test_output_lira_two_runs",
-    "test_output_worstcase",
-    "test_worstcase_target",
+    "test_output_classifier",
+    "test_classifier_target",
     "tests/test_aia_target",
     "tests/test_multiple_target",
     "tfsaves",
@@ -72,8 +72,8 @@ folders = [
 ]
 
 files = [
-    "1024-WorstCase.png",
-    "2048-WorstCase.png",
+    "1024-ClassifierAttack.png",
+    "2048-ClassifierAttack.png",
     "attack.txt",
     "attack.yaml",
     "dummy.pkl",

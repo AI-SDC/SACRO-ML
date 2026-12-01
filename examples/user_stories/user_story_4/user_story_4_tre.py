@@ -16,8 +16,8 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from sacroml.attacks.classifier_attack import ClassifierAttack
 from sacroml.attacks.target import Target
-from sacroml.attacks.worst_case_attack import WorstCaseAttack
 
 
 def generate_report(
@@ -65,7 +65,7 @@ def generate_report(
     )
 
     # Run the attack
-    wca = WorstCaseAttack(n_dummy_reps=10, output_dir=directory)
+    wca = ClassifierAttack(n_dummy_reps=10, output_dir=directory)
     wca.attack(target)
 
     print(f"Results written to {directory}")

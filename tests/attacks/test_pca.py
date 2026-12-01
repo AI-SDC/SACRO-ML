@@ -8,11 +8,11 @@ from sklearn.decomposition import PCA
 from sklearn.model_selection import train_test_split
 
 from sacroml.attacks.attribute_attack import AttributeAttack
+from sacroml.attacks.classifier_attack import ClassifierAttack
 from sacroml.attacks.likelihood_attack import LIRAAttack
 from sacroml.attacks.structural_attack import StructuralAttack
 from sacroml.attacks.target import Target
 from sacroml.attacks.threshold_attack import ThresholdAttack
-from sacroml.attacks.worst_case_attack import WorstCaseAttack
 
 output_dir: str = "output_pca"
 target_dir: str = "target_pca"
@@ -57,8 +57,8 @@ def test_sklearn_pca() -> None:
     assert metrics["AUC"] == pytest.approx(0.69, abs=0.01)
     assert metrics["TPR @ 1% FPR"] == pytest.approx(0.0563, abs=0.01)
 
-    # Test worst case attack
-    attack = WorstCaseAttack(
+    # Test ClassifierAttack
+    attack = ClassifierAttack(
         n_reps=10,
         n_dummy_reps=1,
         train_beta=5,
