@@ -10,6 +10,7 @@ import pytest
 from sacroml.reporting import Report
 from sacroml.reporting.models import ReportMetric, ReportResult, ReportParameter, ReportParameterInstance
 from sacroml.reporting.models import ReportInstance, ReportAttackCategory, ReportAttackType, ReportExperiment
+from sacroml.reporting.visualisations import ROCPlot
 from types import SimpleNamespace
 
 @pytest.fixture(name="dummy_report_setup")
@@ -690,6 +691,30 @@ class TestModels:
         assert test_experiment.instance_results('TPR') == [0.975]
         assert test_experiment.instance_metric_keys() == ['TPR']
 
+    def test_report_experiment_sequence_results(self):
+        mock_attack_type = Mock(spec=ReportAttackType)
+        mock_attack_type.key_metrics = {}
+
+        mock_fpr = Mock()
+        mock_fpr.value = [0.0, 0.5, 1.0]
+
+        mock_instance = Mock(spec=ReportInstance)
+        mock_instance.results = {"fpr": mock_fpr}
+
+        exp = ReportExperiment(
+            id="test",
+            log_time="now",
+            attack_type=mock_attack_type,
+            description=None,
+            parameters={},
+            instances={"instance_0": mock_instance},
+            global_metrics={},
+        )
+
+        assert exp.instance_results("fpr") == [
+            [0.0, 0.5, 1.0]
+        ]
+
     def test_report_experiment_no_instances(self):
         mock_attack_type = Mock(spec=ReportAttackType)
         mock_attack_type.__repr__ = lambda x: "WorstCase attack"
@@ -713,3 +738,55 @@ class TestModels:
         assert test_experiment.instance_results('TPR') == []
         assert test_experiment.instance_metric_keys() == []
 
+@pytest.fixture(name="dummy_roc_setup")
+def fixture_dummy_roc_setup():
+    mock_exp = Mock(spec=ReportExperiment)
+    mock_exp.id = "WorstCase attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9"
+    mock_exp.instance_metric_keys.return_value = ['tpr', 'fpr']
+    mock_exp.instance_results.side_effect = lambda key: {
+        "fpr": [
+            [0.001, 0.01, 0.1, 1.0],
+            [0.001, 0.02, 0.2, 1.0],
+        ],
+        "tpr": [
+            [0.1, 0.5, 0.8, 1.0],
+            [0.15, 0.6, 0.85, 1.0],
+        ],
+    }[key]
+
+    return ROCPlot(mock_exp)
+
+class TestROC:
+    def test_init(self, dummy_roc_setup):
+        test_roc = dummy_roc_setup
+        assert test_roc.visualisation_tag == "roc"
+        assert test_roc.title == "Log ROC"
+        assert test_roc.caption == (
+        "This plot shows the False Positive Rate (x) versus the True Positive Rate "
+        "(y). The axes are in log space enabling focus on regions where the false "
+        "positive rate is low. Curves consistently above the y = x line indicate "
+        "potential disclosure risk."
+        )
+        assert test_roc.plot_name() == "roc_WorstCase_attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9.png"
+        assert test_roc.plot_path() == r"figures\roc_WorstCase_attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9.png"
+
+    def test_visualisation_applies_to_experiment(self, dummy_roc_setup):
+        test_roc = dummy_roc_setup
+        assert test_roc.visualisation_applies_to_experiment() is True
+
+    def test_visualisation_does_not_apply_without_required_metrics(self):
+        mock_exp = Mock(spec=ReportExperiment)
+        mock_exp.instance_metric_keys.return_value = ["fpr"]
+        roc = ROCPlot(mock_exp)
+        assert roc.visualisation_applies_to_experiment() is False
+
+    def test_plot(self, dummy_roc_setup, tmp_path):
+        test_roc = dummy_roc_setup
+        result = test_roc.plot(tmp_path)
+
+        expected_file = tmp_path / test_roc.plot_name()
+
+        assert result == f"figures/{test_roc.plot_name()}"
+        assert expected_file.exists()
+        assert expected_file.is_file()
+    
