@@ -26,10 +26,12 @@ def get_test_report():
     """Create a mock attack result dictionary for use with tests."""
     json_formatted = {
         "log_id": 1024,
-        "metadata": {"attack": "WorstCase"},
+        "metadata": {"attack": "ClassifierAttack"},
         "model_params": {"min_samples_leaf": 10},
         "model_name": "RandomForestClassifier",
-        "WorstCaseAttack": {"attack_experiment_logger": {"attack_instance_logger": {}}},
+        "ClassifierAttack": {
+            "attack_experiment_logger": {"attack_instance_logger": {}}
+        },
     }
 
     metrics_dict = {
@@ -45,7 +47,7 @@ def get_test_report():
     }
 
     for i in range(10):
-        json_formatted["WorstCaseAttack"]["attack_experiment_logger"][
+        json_formatted["ClassifierAttack"]["attack_experiment_logger"][
             "attack_instance_logger"
         ]["instance_" + str(i)] = metrics_dict
 
@@ -161,7 +163,7 @@ class TestGenerateReport(unittest.TestCase):
         }
 
         for i in range(10):
-            json_formatted["WorstCaseAttack"]["attack_experiment_logger"][
+            json_formatted["ClassifierAttack"]["attack_experiment_logger"][
                 "attack_instance_logger"
             ]["instance_" + str(i)] = metrics_dict
 
@@ -300,7 +302,7 @@ class TestFinalRecommendationModule(unittest.TestCase):
     def test_statistically_significant(self):
         """Test statistically significant AUC p-values in FinalRecommendationModule."""
         json_formatted = get_test_report()
-        json_formatted["WorstCaseAttack"]["attack_experiment_logger"][
+        json_formatted["ClassifierAttack"]["attack_experiment_logger"][
             "attack_instance_logger"
         ] = {}
 
@@ -315,7 +317,7 @@ class TestFinalRecommendationModule(unittest.TestCase):
         }
 
         for i in range(10):
-            json_formatted["WorstCaseAttack"]["attack_experiment_logger"][
+            json_formatted["ClassifierAttack"]["attack_experiment_logger"][
                 "attack_instance_logger"
             ]["instance_" + str(i)] = metrics_dict
 
@@ -332,7 +334,7 @@ class TestFinalRecommendationModule(unittest.TestCase):
         metrics_dict["AUC"] = 0.5
 
         for i in range(10):
-            json_formatted["WorstCaseAttack"]["attack_experiment_logger"][
+            json_formatted["ClassifierAttack"]["attack_experiment_logger"][
                 "attack_instance_logger"
             ]["instance_" + str(i)] = metrics_dict
 
@@ -373,22 +375,22 @@ class TestSummariseUnivariateMetricsModule(unittest.TestCase):
         }
 
         for i in range(10):
-            json_formatted["WorstCaseAttack"]["attack_experiment_logger"][
+            json_formatted["ClassifierAttack"]["attack_experiment_logger"][
                 "attack_instance_logger"
             ]["instance_" + str(i)] = metrics_dict
 
         f = SummariseUnivariateMetricsModule(json_formatted)
         returned = f.process_dict()
 
-        wca_auc = returned["WorstCaseAttack"]["AUC"]
+        wca_auc = returned["ClassifierAttack"]["AUC"]
         for k in wca_auc:
             assert auc_value == pytest.approx(wca_auc[k])
 
-        wca_acc = returned["WorstCaseAttack"]["ACC"]
+        wca_acc = returned["ClassifierAttack"]["ACC"]
         for k in wca_acc:
             assert acc_value == pytest.approx(wca_acc[k])
 
-        wca_fdif = returned["WorstCaseAttack"]["FDIF01"]
+        wca_fdif = returned["ClassifierAttack"]["FDIF01"]
         for k in wca_fdif:
             assert fdif01_value == pytest.approx(wca_fdif[k])
 
@@ -418,7 +420,7 @@ class TestSummariseAUCPvalsModule(unittest.TestCase):
         metrics_dict = {"P_HIGHER_AUC": 0.001}
 
         for i in range(11):
-            json_formatted["WorstCaseAttack"]["attack_experiment_logger"][
+            json_formatted["ClassifierAttack"]["attack_experiment_logger"][
                 "attack_instance_logger"
             ]["instance_" + str(i)] = metrics_dict
 
@@ -435,7 +437,7 @@ class TestSummariseAUCPvalsModule(unittest.TestCase):
         with pytest.raises(NotImplementedError):
             _ = f.process_dict()
 
-        _ = json_formatted["WorstCaseAttack"].pop("attack_experiment_logger")
+        _ = json_formatted["ClassifierAttack"].pop("attack_experiment_logger")
         f = SummariseAUCPvalsModule(json_formatted)
 
     def test_print(self):
@@ -458,7 +460,7 @@ class TestSummariseFDIFPvalsModule(unittest.TestCase):
         assert returned["n_total"] == 10
 
         returned = f.get_metric_list(
-            json_formatted["WorstCaseAttack"]["attack_experiment_logger"]
+            json_formatted["ClassifierAttack"]["attack_experiment_logger"]
         )
 
         assert len(returned) == 10
@@ -517,7 +519,7 @@ class TestLogLogROCModule(unittest.TestCase):
         """Test LogLogROCModule skips gracefully when fpr/tpr are absent."""
         json_formatted = get_test_report()
         # Remove ROC data from all instances (new format)
-        for instance in json_formatted["WorstCaseAttack"]["attack_experiment_logger"][
+        for instance in json_formatted["ClassifierAttack"]["attack_experiment_logger"][
             "attack_instance_logger"
         ].values():
             instance.pop("fpr", None)
@@ -533,7 +535,7 @@ class TestLogLogROCModule(unittest.TestCase):
         json_formatted = get_test_report()
         instance = next(
             iter(
-                json_formatted["WorstCaseAttack"]["attack_experiment_logger"][
+                json_formatted["ClassifierAttack"]["attack_experiment_logger"][
                     "attack_instance_logger"
                 ].values()
             )
@@ -561,12 +563,12 @@ class TestLogLogROCModule(unittest.TestCase):
             )
             # Plot was produced from the sidecar arrays, not inline fpr/tpr.
             assert os.path.exists(out_file)
-            assert "1024-WorstCase.png" in returned
+            assert "1024-ClassifierAttack.png" in returned
 
     def test_loglog_roc_sidecar_file_missing(self):
         """LogLogROCModule skips when the arrays_file pointer is dangling."""
         json_formatted = get_test_report()
-        for instance in json_formatted["WorstCaseAttack"]["attack_experiment_logger"][
+        for instance in json_formatted["ClassifierAttack"]["attack_experiment_logger"][
             "attack_instance_logger"
         ].values():
             instance.pop("fpr", None)
@@ -582,7 +584,7 @@ class TestLogLogROCModule(unittest.TestCase):
         json_formatted = get_test_report()
         instance = next(
             iter(
-                json_formatted["WorstCaseAttack"]["attack_experiment_logger"][
+                json_formatted["ClassifierAttack"]["attack_experiment_logger"][
                     "attack_instance_logger"
                 ].values()
             )

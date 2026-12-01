@@ -15,6 +15,7 @@ from sklearn.tree import DecisionTreeRegressor
 
 from sacroml.attacks import attribute_attack, utils
 from sacroml.attacks.attribute_attack import AttributeAttack
+from sacroml.attacks.classifier_attack import ClassifierAttack
 from sacroml.attacks.instance_based_attack import InstanceBasedAttack
 from sacroml.attacks.likelihood_attack import LIRAAttack
 from sacroml.attacks.meta_attack import MetaAttack
@@ -23,7 +24,6 @@ from sacroml.attacks.model_sklearn import SklearnModel
 from sacroml.attacks.qmia_attack import QMIAAttack
 from sacroml.attacks.structural_attack import StructuralAttack, get_model_param_count
 from sacroml.attacks.target import Target
-from sacroml.attacks.worst_case_attack import WorstCaseAttack
 
 
 @pytest.fixture(params=[1, 2])
@@ -100,9 +100,9 @@ def test_regression_target_roundtrip(regression_target, tmp_path):
 
 
 @pytest.mark.parametrize("include_error", [False, True])
-def test_worstcase_regression(regression_target, tmp_path, include_error, monkeypatch):
+def test_mia_regression(regression_target, tmp_path, include_error, monkeypatch):
     """The membership classifier always consumes one MSE feature per record."""
-    attack = WorstCaseAttack(
+    attack = ClassifierAttack(
         output_dir=str(tmp_path),
         write_report=True,
         n_reps=2,

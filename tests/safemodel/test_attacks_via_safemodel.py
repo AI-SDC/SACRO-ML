@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from sacroml.attacks import attribute_attack, likelihood_attack, worst_case_attack
+from sacroml.attacks import attribute_attack, classifier_attack, likelihood_attack
 from sacroml.safemodel.classifiers import SafeDecisionTreeClassifier
 
 RES_DIR = "RES"
@@ -47,13 +47,13 @@ def test_run_attack_lira(get_target):
     [SafeDecisionTreeClassifier(random_state=1, max_depth=5, min_samples_leaf=20)],
     indirect=True,
 )
-def test_run_attack_worstcase(get_target):
-    """Test the worst case attack via safemodel."""
+def test_run_attack_classifier_attack(get_target):
+    """Test the ClassifierAttack via safemodel."""
     target = get_target
     model = target.model.model  # inner wrapped model
     _, disclosive = model.preliminary_check()
     assert not disclosive
-    metadata = model.run_attack(target, "worstcase", RES_DIR)
+    metadata = model.run_attack(target, "classifier", RES_DIR)
     assert len(metadata) > 0  # something has been added
 
 
@@ -82,7 +82,7 @@ def test_attack_args():
     attack_obj.__dict__["foo"] = "boo"
     assert attack_obj.__dict__["foo"] == "boo"
 
-    attack_obj = worst_case_attack.WorstCaseAttack(output_dir="output_worstcase")
+    attack_obj = classifier_attack.ClassifierAttack(output_dir="output_classifier")
     attack_obj.__dict__["foo"] = "boo"
     assert attack_obj.__dict__["foo"] == "boo"
 

@@ -10,11 +10,11 @@ import torch
 import yaml
 
 from sacroml.attacks.attribute_attack import AttributeAttack
+from sacroml.attacks.classifier_attack import ClassifierAttack
 from sacroml.attacks.likelihood_attack import LIRAAttack
 from sacroml.attacks.model import ModelTask
 from sacroml.attacks.structural_attack import StructuralAttack
 from sacroml.attacks.target import Target
-from sacroml.attacks.worst_case_attack import WorstCaseAttack
 from tests.attacks.pytorch_dataset import SyntheticClassification, SyntheticRegression
 from tests.attacks.pytorch_model import OverfitNet
 from tests.attacks.pytorch_train import train
@@ -121,8 +121,8 @@ def test_pytorch_classification() -> None:
     assert tgt.X_test is not None
     assert tgt.y_test is not None
 
-    # Test worst case attack
-    attack = WorstCaseAttack(
+    # Test ClassifierAttack
+    attack = ClassifierAttack(
         n_reps=10,
         n_dummy_reps=1,
         train_beta=5,
@@ -346,8 +346,8 @@ def test_pytorch_regression() -> None:
     assert tgt.X_test is not None
     assert tgt.y_test is not None
 
-    # Test worst case attack
-    attack = WorstCaseAttack(
+    # Test ClassifierAttack
+    attack = ClassifierAttack(
         n_reps=10,
         n_dummy_reps=1,
         train_beta=5,

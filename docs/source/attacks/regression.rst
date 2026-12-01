@@ -10,14 +10,14 @@ numeric targets as classes or supply fabricated class probabilities.
 
     from sklearn.ensemble import RandomForestRegressor
     from sacroml.attacks.target import Target
-    from sacroml.attacks.worst_case_attack import WorstCaseAttack
+    from sacroml.attacks.classifier_attack import ClassifierAttack
 
     model = RandomForestRegressor(random_state=0).fit(X_train, y_train)
     target = Target(
         model=model, X_train=X_train, y_train=y_train,
         X_test=X_test, y_test=y_test,
     )
-    attack = WorstCaseAttack(output_dir="regression_results")
+    attack = ClassifierAttack(output_dir="regression_results")
     result = attack.attack(target)
 
 Losses and membership attacks
@@ -29,15 +29,15 @@ The generalisation gap is test MSE minus training MSE. Membership still has two
 classes (member and non-member), so its AUC, TPR and FPR retain their existing
 meaning even though the target model predicts numeric outputs.
 
-* WorstCase trains its membership classifier on per-record MSE by default.
+* `ClassifierAttack` trains its membership classifier on per-record MSE by default.
   ``include_model_correct_feature=True`` enables the Yeom comparison, which
   flags errors no greater than the training MSE, without duplicating the input.
-* LiRA currently fits its shadow-model likelihoods to ``-log(MSE + 1e-16)``
+* `LIRAAttack` currently fits its shadow-model likelihoods to ``-log(MSE + 1e-16)``
   for both target and shadow models. Larger signals mean smaller errors.
   Individual reports use ``target_signal`` for both regression and classification.
   The choice between log-MSE and raw MSE is pending scientific review; neither
   transformation guarantees normally distributed signals.
-* QMIA learns quantiles of negative per-record MSE instead of classification
+* `QMIA` learns quantiles of negative per-record MSE instead of classification
   hinge scores. Its membership margin is the observed signal minus the learned
   quantile threshold.
 

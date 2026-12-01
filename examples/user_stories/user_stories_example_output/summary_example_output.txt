@@ -12,12 +12,12 @@ Immediate rejection recommended for the following reason:
 None
 
 Evidence supporting rejection:
->10% AUC are statistically significant in experiment WorstCaseAttack_ff7197ef-162d-45c2-80d9-f3b895e3c421
+>10% AUC are statistically significant in experiment ClassifierAttack_ff7197ef-162d-45c2-80d9-f3b895e3c421
 >10% AUC are statistically significant in experiment LikelihoodAtack_59c1c9b4-00e0-4b64-91d7-b2ef96935300
 
 Evidence supporting release:
 Min samples per leaf > 5
-Attack AUC <= threshold of 0.65 in experiment WorstCaseAttack_ff7197ef-162d-45c2-80d9-f3b895e3c421
+Attack AUC <= threshold of 0.65 in experiment ClassifierAttack_ff7197ef-162d-45c2-80d9-f3b895e3c421
 Attack AUC <= threshold of 0.65 in experiment LikelihoodAtack_59c1c9b4-00e0-4b64-91d7-b2ef96935300
 
 

@@ -1,11 +1,11 @@
 {
-    "WorstCase attack_ccd2def8-54f1-4d1f-8158-98c65d687db6": {
+    "ClassifierAttack attack_ccd2def8-54f1-4d1f-8158-98c65d687db6": {
         "log_id": "ccd2def8-54f1-4d1f-8158-98c65d687db6",
         "log_time": "30/06/2024 18:34:39",
         "metadata": {
-            "attack_name": "WorstCase attack",
+            "attack_name": "Classifier Attack",
             "attack_params": {
-                "output_dir": "outputs_worstcase",
+                "output_dir": "outputs_classifier",
                 "write_report": true,
                 "n_reps": 10,
                 "reproduce_split": 5,

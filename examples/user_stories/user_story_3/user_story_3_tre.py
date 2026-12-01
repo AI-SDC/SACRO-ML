@@ -18,9 +18,9 @@ import numpy as np
 import yaml
 
 from sacroml.attacks.attack_report_formatter import GenerateTextReport
+from sacroml.attacks.classifier_attack import ClassifierAttack
 from sacroml.attacks.likelihood_attack import LIRAAttack
 from sacroml.attacks.target import Target
-from sacroml.attacks.worst_case_attack import WorstCaseAttack
 
 
 def generate_report(
@@ -71,7 +71,7 @@ def generate_report(
     target.save(os.path.join(directory, "target"))
 
     # Run the attack
-    wca = WorstCaseAttack(n_dummy_reps=10, output_dir=directory)
+    wca = ClassifierAttack(n_dummy_reps=10, output_dir=directory)
     wca.attack(target)
 
     # Run the LiRA attack to test disclosure risk

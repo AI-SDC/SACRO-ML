@@ -1,4 +1,4 @@
-"""Test worst case attack."""
+"""Test ClassifierAttack."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from sklearn.svm import SVC
 
-from sacroml.attacks import worst_case_attack
+from sacroml.attacks import classifier_attack
 from sacroml.attacks.target import Target
 
 
@@ -29,39 +29,39 @@ def fixture_common_setup(get_target):
 def test_insufficient_target():
     """Test insufficient target details to run."""
     target = Target()
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=10,
         n_dummy_reps=1,
         p_thresh=0.05,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
     )
     output = attack_obj.attack(target)
     assert not output
 
 
-def test_report_worstcase(common_setup):
-    """Test worst case attack directly."""
+def test_report_classifier(common_setup):
+    """Test ClassifierAttack directly."""
     target = common_setup
 
     # with multiple reps
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=10,
         n_dummy_reps=1,
         p_thresh=0.05,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
     )
     attack_obj.attack(target)
 
     # with one rep
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         reproduce_split=[5, 5],
         n_reps=1,
         n_dummy_reps=1,
         p_thresh=0.05,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
     )
     attack_obj.attack(target)
 
@@ -71,7 +71,7 @@ def test_attack_with_correct_feature(common_setup):
     target = common_setup
 
     # with multiple reps
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=1,
         n_dummy_reps=1,
         p_thresh=0.05,
@@ -95,12 +95,12 @@ def test_attack_from_predictions(common_setup):
 
     new_target = Target(model=target.model, proba_train=ytr_pred, proba_test=yte_pred)
 
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=10,
         n_dummy_reps=1,
         p_thresh=0.05,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
     )
     attack_obj.attack(new_target)
 
@@ -114,19 +114,19 @@ def test_attack_from_predictions_no_dummy(common_setup):
 
     new_target = Target(model=target.model, proba_train=ytr_pred, proba_test=yte_pred)
 
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=10,
         n_dummy_reps=0,
         p_thresh=0.05,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
     )
     attack_obj.attack(new_target)
 
 
 def test_attack_data_prep():
     """Test the method that prepares the attack data."""
-    attack_obj = worst_case_attack.WorstCaseAttack()
+    attack_obj = classifier_attack.ClassifierAttack()
     train_preds = np.array([[1, 0], [0, 1]], int)
     test_preds = np.array([[2, 0], [0, 2]], int)
 
@@ -135,7 +135,7 @@ def test_attack_data_prep():
     # Test the x data produced. Each row should be sorted in descending order
     np.testing.assert_array_equal(mi_x, np.array([[1, 0], [1, 0], [2, 0], [2, 0]]))
     # With sort_probs = False, the rows of x should not be sorted
-    attack_obj = worst_case_attack.WorstCaseAttack(sort_probs=False)
+    attack_obj = classifier_attack.ClassifierAttack(sort_probs=False)
     mi_x, mi_y = attack_obj._prepare_attack_data(train_preds, test_preds)
     np.testing.assert_array_equal(mi_y, np.array([1, 1, 0, 0], int))
     np.testing.assert_array_equal(mi_x, np.array([[1, 0], [0, 1], [2, 0], [0, 2]]))
@@ -147,7 +147,7 @@ def test_attack_data_prep_with_correct_feature():
     This time, testing that the model correctness values are added, are always
     the final feature, and are not included in the sorting.
     """
-    attack_obj = worst_case_attack.WorstCaseAttack(include_model_correct_feature=True)
+    attack_obj = classifier_attack.ClassifierAttack(include_model_correct_feature=True)
     train_preds = np.array([[1, 0], [0, 1]], int)
     test_preds = np.array([[2, 0], [0, 2]], int)
     train_correct = np.array([1, 0], int)
@@ -163,7 +163,7 @@ def test_attack_data_prep_with_correct_feature():
     )
 
     # With sort_probs = False, the rows of x should not be sorted
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         sort_probs=False, include_model_correct_feature=True
     )
     mi_x, mi_y = attack_obj._prepare_attack_data(
@@ -176,14 +176,14 @@ def test_attack_data_prep_with_correct_feature():
 
 
 def test_wc_multiclass(get_target_multiclass):
-    """Test WorstCaseAttack with multiclass data."""
+    """Test ClassifierAttack with multiclass data."""
     target = get_target_multiclass
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=5,
         n_dummy_reps=0,
         p_thresh=0.05,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
     )
     output = attack_obj.attack(target)
     metrics = output["attack_experiment_logger"]["attack_instance_logger"]["instance_0"]
@@ -194,11 +194,11 @@ def test_wc_multiclass(get_target_multiclass):
 def test_tuning_default_grid(common_setup):
     """The "default" shortcut tunes the RF attack model and reports best params."""
     target = common_setup
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=3,
         n_dummy_reps=0,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
         attack_model_param_grid="default",
     )
     output = attack_obj.attack(target)
@@ -235,11 +235,11 @@ def test_tuning_custom_grid_reused_by_dummies(common_setup):
         "min_samples_split": [2, 20],
         "max_depth": [3, None],
     }
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=2,
         n_dummy_reps=1,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
         attack_model_param_grid=grid,
     )
     output = attack_obj.attack(target)
@@ -260,11 +260,11 @@ def test_tuning_random_search_with_alt_scorer(common_setup):
         "min_samples_split": [2, 5, 10, 20],
         "max_depth": [3, 5, 10, None],
     }
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=3,
         n_dummy_reps=0,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
         attack_model_param_grid=grid,
         search_type="random",
         search_n_iter=3,
@@ -281,11 +281,11 @@ def test_tuning_random_search_with_alt_scorer(common_setup):
 def test_tuning_requires_n_reps_at_least_two(common_setup):
     """A single rep cannot drive cross-validation."""
     target = common_setup
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=1,
         n_dummy_reps=0,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
         attack_model_param_grid="default",
     )
     with pytest.raises(ValueError, match="n_reps >= 2"):
@@ -294,7 +294,7 @@ def test_tuning_requires_n_reps_at_least_two(common_setup):
 
 def test_tuning_default_for_unknown_model_raises():
     """The "default" shortcut errors when no default exists for the model."""
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         attack_model="sklearn.svm.SVC",
         attack_model_param_grid="default",
     )
@@ -304,7 +304,7 @@ def test_tuning_default_for_unknown_model_raises():
 
 def test_tuning_invalid_grid_string_raises():
     """Any string other than "default" is rejected."""
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         attack_model_param_grid="not-a-real-shortcut",
     )
     with pytest.raises(ValueError, match="must be a dict"):
@@ -314,11 +314,11 @@ def test_tuning_invalid_grid_string_raises():
 def test_tuning_invalid_search_type_raises(common_setup):
     """An unrecognised search_type raises a clear error."""
     target = common_setup
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=2,
         n_dummy_reps=0,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
         attack_model_param_grid={"min_samples_split": [2, 20]},
         search_type="bogus",
     )
@@ -329,15 +329,15 @@ def test_tuning_invalid_search_type_raises(common_setup):
 def test_init_rejects_bad_search_n_iter():
     """`search_n_iter` must be a positive integer."""
     with pytest.raises(ValueError, match="search_n_iter"):
-        worst_case_attack.WorstCaseAttack(search_n_iter=0)
+        classifier_attack.ClassifierAttack(search_n_iter=0)
     with pytest.raises(ValueError, match="search_n_iter"):
-        worst_case_attack.WorstCaseAttack(search_n_iter=-1)
+        classifier_attack.ClassifierAttack(search_n_iter=-1)
 
 
 def test_init_bad_tuning_metric_falls_back_to_auc(caplog):
     """An unknown `tuning_metric` warns and falls back to AUC at construction."""
-    with caplog.at_level("WARNING", logger="sacroml.attacks.worst_case_attack"):
-        attack_obj = worst_case_attack.WorstCaseAttack(
+    with caplog.at_level("WARNING", logger="sacroml.attacks.classifier_attack"):
+        attack_obj = classifier_attack.ClassifierAttack(
             tuning_metric="not-a-real-metric"
         )
     assert attack_obj.tuning_metric == "AUC"
@@ -348,11 +348,11 @@ def test_init_bad_tuning_metric_falls_back_to_auc(caplog):
 def test_no_tuning_leaves_metadata_clean(common_setup):
     """When no grid is supplied, metadata has no "tuning" key."""
     target = common_setup
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=2,
         n_dummy_reps=0,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
     )
     output = attack_obj.attack(target)
     assert "tuning" not in output["metadata"]
@@ -363,12 +363,12 @@ def test_no_tuning_leaves_metadata_clean(common_setup):
 def test_wc_report_individual_default_off_omits_individual(common_setup):
     """Default report_individual=False: per-rep dicts have no "individual" key."""
     target = common_setup
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=2,
         n_dummy_reps=0,
         p_thresh=0.05,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
     )
     assert attack_obj.report_individual is False
 
@@ -381,12 +381,12 @@ def test_wc_report_individual_default_off_omits_individual(common_setup):
 def test_wc_report_individual_on_populates_per_rep_member_prob(common_setup):
     """Report_individual=True populates per-rep individual member_prob and member."""
     target = common_setup
-    attack_obj = worst_case_attack.WorstCaseAttack(
+    attack_obj = classifier_attack.ClassifierAttack(
         n_reps=2,
         n_dummy_reps=0,
         p_thresh=0.05,
         test_prop=0.5,
-        output_dir="test_output_worstcase",
+        output_dir="test_output_classifier",
         report_individual=True,
     )
 

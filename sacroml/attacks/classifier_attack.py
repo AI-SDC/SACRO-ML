@@ -1,4 +1,4 @@
-"""Run a worst case attack based upon predictive probabilities."""
+"""Run a classifier-attack based upon predictive probabilities."""
 
 from __future__ import annotations
 
@@ -54,8 +54,8 @@ _DEFAULT_RF_PARAMS: dict[str, object] = {
 }
 
 
-class WorstCaseAttack(Attack):
-    """Worst case attack."""
+class ClassifierAttack(Attack):
+    """Classifier Attack."""
 
     def __init__(
         self,
@@ -78,7 +78,7 @@ class WorstCaseAttack(Attack):
         tuning_metric: str | Callable = "AUC",
         report_individual: bool = False,
     ) -> None:
-        """Construct an object to execute a worst case attack.
+        """Construct an object to execute a classifier attack.
 
         Parameters
         ----------
@@ -186,11 +186,11 @@ class WorstCaseAttack(Attack):
 
     def __str__(self) -> str:
         """Return name of attack."""
-        return "WorstCase attack"
+        return "Classifier Attack"
 
     @classmethod
     def attackable(cls, target: Target) -> bool:  # pragma: no cover
-        """Return whether a target can be assessed with WorstCaseAttack."""
+        """Return whether a target can be assessed with ClassifierAttack."""
         required_methods: list[str] = ["predict_proba", "predict"]
         if (
             target.has_model()
@@ -202,16 +202,16 @@ class WorstCaseAttack(Attack):
 
         if target.get_task() == ModelTask.PREPROCESSOR:
             logger.info(
-                "WARNING: WorstCaseAttack does not support PREPROCESSOR."
+                "WARNING: ClassifierAttack does not support PREPROCESSOR."
                 " ThresholdAttack or LIRAAttack are more appropriate."
             )
         else:
-            logger.info("WARNING: WorstCaseAttack requires more Target details.")
+            logger.info("WARNING: ClassifierAttack requires more Target details.")
 
         return False
 
     def _attack(self, target: Target) -> dict:
-        """Run worst case attack.
+        """Run ClassifierAttack attack.
 
         Parameters
         ----------

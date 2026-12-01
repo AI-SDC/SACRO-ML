@@ -68,7 +68,7 @@ def test_meta_unsupported_attack():
     """MetaAttack should reject attacks without per-record scores."""
     with pytest.raises(ValueError, match="Unsupported attack"):
         MetaAttack(
-            attacks=[("worstcase", {})],
+            attacks=[("classifier", {})],
             k_threshold=10,
         )
 

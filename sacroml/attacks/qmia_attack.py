@@ -20,7 +20,7 @@ Key Features
 
 Benchmarking
 ------------
-Run the full benchmark comparing QMIA against WorstCase and LiRA::
+Run the full benchmark comparing QMIA against `ClassifierAttack` and `LIRAAttack`::
 
     python examples/sklearn/benchmark_qmia_full.py
 

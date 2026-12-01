@@ -198,9 +198,6 @@ ignore-words-list = [
     "sav",
     "provid",
     "assertIn",
-    "worstcase",
-    "WorstCase",
-    "worst-case",
 ]
 
 [tool.pytest.ini_options]

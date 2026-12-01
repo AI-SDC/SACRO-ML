@@ -7,10 +7,10 @@ import logging
 
 import numpy as np
 
+from sacroml.attacks.classifier_attack import ClassifierAttack
 from sacroml.attacks.likelihood_attack import LIRAAttack
 from sacroml.attacks.structural_attack import StructuralAttack
 from sacroml.attacks.target import Target
-from sacroml.attacks.worst_case_attack import WorstCaseAttack
 
 logging.basicConfig(level=logging.INFO)
 
@@ -26,7 +26,7 @@ if __name__ == "__main__":
     attack = LIRAAttack(n_shadow_models=100, output_dir=output_dir)
     attack.attack(target)
 
-    logging.info("Running worst case attack")
+    logging.info("Running classifier-based attack")
     # Note: specifying the attack classifier is optional
     attack_model = "sklearn.linear_model.LogisticRegression"
     attack_model_params = {
@@ -35,7 +35,7 @@ if __name__ == "__main__":
         "class_weight": "balanced",
     }
 
-    attack = WorstCaseAttack(
+    attack = ClassifierAttack(
         attack_model=attack_model,
         attack_model_params=attack_model_params,
         n_reps=10,

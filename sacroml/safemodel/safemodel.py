@@ -588,7 +588,7 @@ class SafeModel:
 
         Notes
         -----
-        If target is not null, then worst case MIA and attribute inference
+        If target is not null, then ClassifierAttack MIA and AttributeAttack
         attacks are called via run_attack.
         """
         # perform checks
@@ -609,7 +609,7 @@ class SafeModel:
             output["reason"] = msg_prel + msg_post
         # Run attacks programmatically if possible
         if target is not None:
-            for attack_name in ["worstcase", "lira", "attribute"]:
+            for attack_name in ["classifier", "lira", "attribute"]:
                 output[f"{attack_name}_results"] = self.run_attack(
                     target, attack_name, path
                 )
