@@ -81,10 +81,10 @@ attack.attack(target)
 | [`ClassifierAttack`](https://sacro-ml.sacro-tools.org/attacks/classifier.html) | MIA via a trained attack classifier |
 | [`AttributeAttack`](https://sacro-ml.sacro-tools.org/attacks/attribute.html) | Attribute inference (reports Attribute Risk Ratio) |
 | [`StructuralAttack`](https://sacro-ml.sacro-tools.org/attacks/structural.html) | Structural metrics: generalisation gap, $k$-anonymity, class disclosure, etc. |
-| [`InstanceBasedAttack`](https://sacro-ml.sacro-tools.org/attacks/instance.html) | Detects stored training data (e.g., SVM, kNN) |
+| [`InstanceBasedAttack`](https://sacro-ml.sacro-tools.org/attacks/instance.html) | Detects stored training data in instance-based models (e.g., SVM, kNN) |
 | [`MetaAttack`](https://sacro-ml.sacro-tools.org/attacks/meta.html) | Aggregates per-record vulnerability from multiple attacks. |
 
-Classification and regression models from [scikit-learn](https://scikit-learn.org) and [PyTorch](https://pytorch.org) are broadly supported within the package. `InstanceBasedAttack` targets scikit-learn instance-based models. `ThresholdAttack` and `LIRAAttack` also support scikit-learn preprocessors (e.g., PCA), and `ClassifierAttack` can run without a model if you supply `proba_train` and `proba_test` signals via [`Target`](https://sacro-ml.sacro-tools.org/attacks/target.html), enabling them to be run if a model was produced in another language. Any scikit-learn `BaseEstimator` compatible model should work, including OpenDP's PCA and `diffprivlib` models.
+Classification and regression models from [scikit-learn](https://scikit-learn.org) and [PyTorch](https://pytorch.org) are broadly supported within the package. `ThresholdAttack` and `LIRAAttack` also support scikit-learn preprocessors (e.g., PCA), and `ClassifierAttack` can run without a model if you supply `proba_train` and `proba_test` signals via the [`Target`](https://sacro-ml.sacro-tools.org/attacks/target.html), enabling them to be run if a model was produced in another language. Any scikit-learn `BaseEstimator` compatible model should work, including OpenDP's PCA and `diffprivlib` models.
 
 For more information, see the [examples](examples/).
 
