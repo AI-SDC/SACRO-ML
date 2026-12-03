@@ -12,10 +12,10 @@ An increasing body of work has shown that [machine learning](https://en.wikipedi
 The `sacroml` package is a collection of tools and resources for managing the [statistical disclosure control](https://en.wikipedia.org/wiki/Statistical_disclosure_control) (SDC) of trained ML models. In particular, it provides:
 
 * A **safemodel** package that extends commonly used ML models to provide *ante-hoc* SDC by assessing the theoretical risk posed by the training regime (such as hyperparameter, dataset, and architecture combinations) *before* (potentially) costly model fitting is performed. In addition, it ensures that best practice is followed with respect to privacy, e.g., using [differential privacy](https://en.wikipedia.org/wiki/Differential_privacy) optimisers where available. For large models and datasets, *ante-hoc* analysis has the potential for significant time and cost savings by helping to avoid wasting resources training models that are likely to be found to be disclosive after running intensive *post-hoc* analysis.
-* An **attacks** package that provides *post-hoc* SDC by assessing the empirical disclosure risk of a classification model through a variety of simulated attacks *after* training. It provides an integrated suite of attacks with a common application programming interface (API) and is designed to support the inclusion of additional state-of-the-art attacks as they become available. In addition to membership inference attacks (MIA) such as the likelihood ratio attack ([LiRA](https://doi.org/10.1109/SP46214.2022.9833649)), quantile regression MIA ([QMIA](https://arxiv.org/abs/2307.03694)), and attribute inference, the package provides novel [structural attacks](https://arxiv.org/abs/2502.09396) that report cheap-to-compute metrics, which can serve as indicators of model disclosiveness after model fitting, but before needing to run more computationally expensive MIAs.
+* An **attacks** package that provides *post-hoc* SDC by assessing the empirical disclosure risk of a model through a variety of simulated attacks *after* training. It provides an integrated suite of attacks with a common application programming interface (API) and is designed to support the inclusion of additional state-of-the-art attacks as they become available. In addition to membership inference attacks (MIA) such as the likelihood ratio attack ([LiRA](https://doi.org/10.1109/SP46214.2022.9833649)), quantile regression MIA ([QMIA](https://proceedings.neurips.cc/paper_files/paper/2023/file/01328d0767830e73a612f9073e9ff15f-Paper-Conference.pdf)), and attribute inference, the package provides novel [structural attacks](https://www.tdp.cat/issues26/tdp.a552a25.pdf) that report cheap-to-compute metrics, which can serve as indicators of model disclosiveness after model fitting, but before needing to run more computationally expensive MIAs.
 * Summaries of the results are written in a simple human-readable report.
 
-Classification and regression models from [scikit-learn](https://scikit-learn.org) and [PyTorch](https://pytorch.org) are broadly supported within the package. Some attacks can still be run if only [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) files of the model predicted probabilities are supplied, e.g., if the model was produced in another language. See the [examples](examples) for further information.
+See below for a summary of currently supported attacks.
 
 ## Installation
 
@@ -70,6 +70,21 @@ target = Target(
 attack = LIRAAttack(n_shadow_models=100, output_dir="output_example")
 attack.attack(target)
 ```
+
+## Supported Attacks
+
+| Attack | Description |
+|---|---|
+| [`ThresholdAttack`](https://sacro-ml.sacro-tools.org/attacks/threshold.html) | Simple threshold-based MIA |
+| [`LIRAAttack`](https://sacro-ml.sacro-tools.org/attacks/likelihood.html) | Likelihood ratio MIA |
+| [`QMIAAttack`](https://sacro-ml.sacro-tools.org/attacks/qmia.html) | Quantile regression MIA |
+| [`ClassifierAttack`](https://sacro-ml.sacro-tools.org/attacks/classifier.html) | MIA via a trained attack classifier |
+| [`AttributeAttack`](https://sacro-ml.sacro-tools.org/attacks/attribute.html) | Attribute inference (reports Attribute Risk Ratio) |
+| [`StructuralAttack`](https://sacro-ml.sacro-tools.org/attacks/structural.html) | Structural metrics: generalisation gap, $k$-anonymity, class disclosure, etc. |
+| [`InstanceBasedAttack`](https://sacro-ml.sacro-tools.org/attacks/instance.html) | Detects stored training data in instance-based models (e.g., SVM, kNN) |
+| [`MetaAttack`](https://sacro-ml.sacro-tools.org/attacks/meta.html) | Aggregates per-record vulnerability from multiple attacks. |
+
+Classification and regression models from [scikit-learn](https://scikit-learn.org) and [PyTorch](https://pytorch.org) are broadly supported within the package. `ThresholdAttack`, `LIRAAttack`, and `StructuralAttack` also support scikit-learn preprocessors (e.g., PCA), and `ClassifierAttack` can run without a model if you supply `proba_train` and `proba_test` signals via the [`Target`](https://sacro-ml.sacro-tools.org/attacks/target.html), enabling them to be run if a model was produced in another language. Any scikit-learn `BaseEstimator` compatible model should work, including [OpenDP](https://docs.opendp.org/)'s PCA and [diffprivlib](https://github.com/IBM/differential-privacy-library) models.
 
 For more information, see the [examples](examples/).
 
