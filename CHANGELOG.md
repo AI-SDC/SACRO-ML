@@ -11,6 +11,7 @@ Changes:
 *   Fix: Set `DPSVC` `kernel="rbf"` for Python 3.14 ([#490](https://github.com/AI-SDC/SACRO-ML/pull/490))
 *   Refactor: Remove unnecessary legacy code ([#501](https://github.com/AI-SDC/SACRO-ML/pull/501))
 *   Refactor!: Rename `WorstCaseAttack` as `ClassifierAttack` ([#507](https://github.com/AI-SDC/SACRO-ML/pull/507))
+*   Feat: Re-add `WorstCaseAttack` as alias of `ClassifierAttack` for backwards compatibility ([#508](https://github.com/AI-SDC/SACRO-ML/pull/508))
 *   Docs: Fix various Sphinx issues ([#493](https://github.com/AI-SDC/SACRO-ML/pull/493), [#497](https://github.com/AI-SDC/SACRO-ML/pull/497))
 *   Docs(examples): Reorganise example scripts and notebooks ([#491](https://github.com/AI-SDC/SACRO-ML/pull/491))
 *   Docs(examples): Add PyTorch notebook example ([#485](https://github.com/AI-SDC/SACRO-ML/pull/485))
