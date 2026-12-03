@@ -84,7 +84,7 @@ attack.attack(target)
 | [`InstanceBasedAttack`](https://sacro-ml.sacro-tools.org/attacks/instance.html) | Detects stored training data in instance-based models (e.g., SVM, kNN) |
 | [`MetaAttack`](https://sacro-ml.sacro-tools.org/attacks/meta.html) | Aggregates per-record vulnerability from multiple attacks. |
 
-Classification and regression models from [scikit-learn](https://scikit-learn.org) and [PyTorch](https://pytorch.org) are broadly supported within the package. `ThresholdAttack` and `LIRAAttack` also support scikit-learn preprocessors (e.g., PCA), and `ClassifierAttack` can run without a model if you supply `proba_train` and `proba_test` signals via the [`Target`](https://sacro-ml.sacro-tools.org/attacks/target.html), enabling them to be run if a model was produced in another language. Any scikit-learn `BaseEstimator` compatible model should work, including OpenDP's PCA and `diffprivlib` models.
+Classification and regression models from [scikit-learn](https://scikit-learn.org) and [PyTorch](https://pytorch.org) are broadly supported within the package. `ThresholdAttack` and `LIRAAttack` also support scikit-learn preprocessors (e.g., PCA), and `ClassifierAttack` can run without a model if you supply `proba_train` and `proba_test` signals via the [`Target`](https://sacro-ml.sacro-tools.org/attacks/target.html), enabling them to be run if a model was produced in another language. Any scikit-learn `BaseEstimator` compatible model should work, including [OpenDP](https://docs.opendp.org/)s PCA and [diffprivlib](https://github.com/IBM/differential-privacy-library) models.
 
 For more information, see the [examples](examples/).
 
