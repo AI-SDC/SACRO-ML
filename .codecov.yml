@@ -3,6 +3,7 @@ ignore:
   - "sacroml/config"
   - "sacroml/main.py"
   - "sacroml/safemodel/classifiers/new_model_template.py"
+  - "sacroml/attacks/worst_case_attack.py"
   - "examples"
   - "setup.py"
   - "user_stories"

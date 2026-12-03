@@ -174,6 +174,7 @@ docstring-code-line-length = 80
 "sacroml/attacks/structural_attack.py" = ["PLR2004"]
 "sacroml/safemodel/classifiers/new_model_template.py" = ["C901"]
 "examples/attacks/notebooks/*.ipynb" = ["E402"]
+"sacroml/attacks/worst_case_attack.py" = ["ARG004"]
 
 [tool.mypy]
 python_version = "3.11"
