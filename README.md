@@ -71,6 +71,21 @@ attack = LIRAAttack(n_shadow_models=100, output_dir="output_example")
 attack.attack(target)
 ```
 
+## Supported Attacks
+
+| Attack | Description | scikit-learn | PyTorch |
+|---|---|:-:|:-:|
+| [`ThresholdAttack`](https://sacro-ml.sacro-tools.org/attacks/threshold.html) | Simple threshold-based MIA | ✅ | ✅ |
+| [`LIRAAttack`](https://sacro-ml.sacro-tools.org/attacks/likelihood.html) | Likelihood ratio MIA | ✅ | ✅ |
+| [`QMIAAttack`](https://sacro-ml.sacro-tools.org/attacks/qmia.html) | Quantile regression MIA | ✅ | ✅ |
+| [`ClassifierAttack`](https://sacro-ml.sacro-tools.org/attacks/classifier.html) | MIA via a trained attack classifier | ✅ | ✅ |
+| [`AttributeAttack`](https://sacro-ml.sacro-tools.org/attacks/attribute.html) | Attribute inference (reports Attribute Risk Ratio) | ✅ | ✅ |
+| [`StructuralAttack`](https://sacro-ml.sacro-tools.org/attacks/structural.html) | Structural metrics: generalisation gap, $k$-anonymity, class disclosure, etc. | ✅ | ✅ |
+| [`InstanceBasedAttack`](https://sacro-ml.sacro-tools.org/attacks/instance.html) | Detects stored training data (e.g., SVM, kNN) | ✅ | ❌ |
+| [`MetaAttack`](https://sacro-ml.sacro-tools.org/attacks/meta.html) | Aggregates per-record vulnerability from multiple attacks. | ✅ | ✅ |
+
+All attacks support classifiers and regressors. `ThresholdAttack` and `LIRAAttack` also support scikit-learn preprocessors (e.g., PCA), and `ClassifierAttack` can run without a model if you supply `proba_train` and `proba_test` signals via [`Target`](https://sacro-ml.sacro-tools.org/attacks/target.html).
+
 For more information, see the [examples](examples/).
 
 ## Documentation
