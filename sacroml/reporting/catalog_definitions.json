@@ -1,10 +1,52 @@
 {
+    "glossary": {
+        "version": "glossary_sacroml_v1",
+        "definitions":
+            {
+                "target-model": {
+                    "label": "Target Model",
+                    "definition": "The trained machine learning model being assessed for privacy risk."
+                },
+                "attack": {
+                    "label": "Attack",
+                    "definition": "An attempt to infer information about a target model's training data using only access to the model, such as its outputs, predictions or parameters. Examples include membership inference (deciding whether a specific record was used in training), attribute inference (recovering unknown values for a known record) and data reconstruction."
+                },
+                "membership-inference-attack": {
+                    "label": "Membership Inference Attack (MIA)",
+                    "definition": "An attack that aims to decide, for a given record, whether it was a member of the target model's training set."
+                },
+                "member": {
+                    "label": "Member",
+                    "definition": "A record that was included in the target model's training set."
+                },
+                "non-member": {
+                    "label": "Non-member",
+                    "definition": "A record from the same population that was not included in the target model's training set."
+                },
+                "attack-training-set": {
+                    "label": "Attack Training Set",
+                    "definition": "A labelled dataset of members and non-members, used to train or calibrate an attack model. Each example is typically the target (or shadow) model's output for a record, labelled with that record's membership status."
+                },
+                "shadow-model": {
+                    "label": "Shadow Model",
+                    "definition": "A model trained by the attacker to mimic the target model, on data whose membership is known. It is used to create an attack training set when the target's own training data isn't available."
+                },
+                "attack-model": {
+                    "label": "Attack Model",
+                    "definition": "A classifier trained on the attack training set to predict whether a record is a member or a non-member from the model's output for that record."
+                },
+                "attack-performance": {
+                    "label": "Attack Performance",
+                    "definition": "How well an attack succeeds, measured on records not used to build it. For a membership inference attack this is usually AUC, true positive rate (TPR) at a low false positive rate (FPR), or advantage (TPR - FPR). Performance no better than random guessing (AUC of about 0.5) suggests low disclosure risk, and higher values suggest greater risk."
+                }
+            }
+    },
     "metric_catalog": {
         "version": "metrics_sacroml_v1",
         "metrics": {
             "AUC": {
                 "label": "Area Under ROC Curve",
-                "description": "Measures the ability of the attack to distinguish members from non-members.",
+                "description": "Measures the probability that the attack scores a randomly chosen example that was in the training set higher than a randomly chosen example that wasn't. This can serve as a high-level performance summary. A high AUC corresponds to a vulnerable model. Low (i.e. close to 0.5) AUC does not evidence non-vulnerability.",
                 "units": null,
                 "higher_is_better": true,
                 "category": "performance",
@@ -42,7 +84,7 @@
             },
             "FPR": {
                 "label": "False Positive Rate",
-                "description": "Fraction of non-members incorrectly identified as members.",
+                "description": "Fraction of true non-members incorrectly identified as members.",
                 "units": null,
                 "higher_is_better": false,
                 "category": "performance",
@@ -76,7 +118,7 @@
             },
             "Advantage": {
                 "label": "Attack advantage",
-                "description": "Difference between true positive rate and false positive rate.",
+                "description": "The difference in loss between the attack and the loss computed from a random guess that just knew the proportions of members and non-members.",
                 "units": null,
                 "higher_is_better": true,
                 "category": "performance",
@@ -153,8 +195,8 @@
                 "notes": "Qualitative significance annotation."
             },
             "FAR": {
-                "label": "False Acceptance Rate",
-                "description": "Fraction of non-members incorrectly accepted as members.",
+                "label": "False Alarm Rate",
+                "description": "Fraction of records classified as members, that are actually non-members.",
                 "units": null,
                 "higher_is_better": false,
                 "category": "performance",
@@ -377,8 +419,8 @@
                 "notes": "Used to contextualise attack performance metrics."
             },
             "n_normal": {
-                "label": "Number of normal examples",
-                "description": "Number of examples considered normal or non-attacked in the evaluation.",
+                "label": "Fraction of records for which the LiRA assumption of normally-distributed losses is valid.",
+                "description": "Fraction of records following assumption of the Likelihood Ratio Attack (that the pattern of log-losses from models trained with different subsets follows a normal distribution).",
                 "units": null,
                 "higher_is_better": null,
                 "category": "dataset",
@@ -416,7 +458,7 @@
             },
             "k_anonymity_risk": {
                 "label": "K Anonymity Risk",
-                "description": "K-anonymity risk: training records fall into equivalence classes smaller than k.",
+                "description": "K-anonymity risk: The trained model reports on sub-groups of the training data, of which at least one contains fewer than k records.",
                 "units": null,
                 "higher_is_better": false,
                 "category": "structural_risk",
@@ -428,7 +470,7 @@
             },
             "class_disclosure_risk": {
                 "label": "Class Disclosure Risk",
-                "description": "Class disclosure risk: outputs may reveal small disclosive groups.",
+                "description": "Class disclosure risk: outputs reveal that for at least one group of records, there are no examples of one (or more)  label(s).",
                 "units": null,
                 "higher_is_better": false,
                 "category": "structural_risk",
@@ -452,7 +494,7 @@
             },
             "lowvals_cd_risk": {
                 "label": "Lowvals Cd Risk",
-                "description": "Low-values class disclosure risk: class frequency within an equivalence class below a safe threshold.",
+                "description": "Low-values class disclosure risk: outputs reveal that within at least one subgroup identified by the model,  the numbers with some labels are below the minimum threshold  (equivalent to reporting on very small groups).",
                 "units": null,
                 "higher_is_better": false,
                 "category": "structural_risk",
@@ -461,6 +503,391 @@
                     "count"
                 ],
                 "notes": "Boolean structural-attack risk flag; True indicates a potential vulnerability."
+            },
+            "individual": {
+                "label": "Individual Record Results",
+                "description": "Per-record attack results, such as each record's membership score or risk flags, included when individual reporting is switched on.",
+                "units": null,
+                "higher_is_better": null,
+                "category": "record_vulnerability",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": "Nested per-record structure rather than a single value; summarise through derived metrics such as n_vulnerable_all_attacks."
+            },
+            "k_threshold": {
+                "label": "k-Anonymity Threshold",
+                "description": "The minimum group size used when the risk results were calculated, recorded in the report so the results can be interpreted.",
+                "units": "records",
+                "higher_is_better": null,
+                "category": "configuration",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": "Configuration value echoed into the report, not a measured result."
+            },
+            "mia_threshold": {
+                "label": "MIA Risk Threshold",
+                "description": "The membership inference attack performance level above which the model was judged to be at risk, recorded in the report alongside the results.",
+                "units": null,
+                "higher_is_better": null,
+                "category": "configuration",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": "Configuration value echoed into the report, not a measured result."
+            },
+            "n_records": {
+                "label": "Number of Records",
+                "description": "The number of records assessed by the attack.",
+                "units": "records",
+                "higher_is_better": null,
+                "category": "metadata",
+                "typical_range": null,
+                "allowed_aggregations": [
+                    "sum",
+                    "mean",
+                    "min",
+                    "max"
+                ],
+                "notes": null
+            },
+            "n_vulnerable_all_attacks": {
+                "label": "Records Vulnerable to All Attacks",
+                "description": "The number of records identified as vulnerable by every attack that was run.",
+                "units": "records",
+                "higher_is_better": false,
+                "category": "record_vulnerability",
+                "typical_range": null,
+                "allowed_aggregations": [
+                    "sum",
+                    "mean",
+                    "max"
+                ],
+                "notes": "Compare against n_records to get a proportion of vulnerable records."
+            },
+            "sub_attacks": {
+                "label": "Sub-attacks",
+                "description": "The results of the individual attacks or checks that make up a combined attack.",
+                "units": null,
+                "higher_is_better": null,
+                "category": "metadata",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": "Nested structure; each sub-attack's metrics should be read individually."
+            },
+            "TNR @ 0.0001% FNR": {
+                "label": "TNR at 0.0001% FNR",
+                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 0.0001% of members to be misclassified as non-members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            "TNR @ 0.001% FNR": {
+                "label": "TNR at 0.001% FNR",
+                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 0.001% of members to be misclassified as non-members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            "TNR @ 0.01% FNR": {
+                "label": "TNR at 0.01% FNR",
+                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 0.01% of members to be misclassified as non-members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            "TNR @ 0.1% FNR": {
+                "label": "TNR at 0.1% FNR",
+                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 0.1% of members to be misclassified as non-members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            "TNR @ 1% FNR": {
+                "label": "TNR at 1% FNR",
+                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 1% of members to be misclassified as non-members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            "TNR @ 5% FNR": {
+                "label": "TNR at 5% FNR",
+                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 5% of members to be misclassified as non-members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            "TPR @ 0.0001% FPR": {
+                "label": "TPR at 0.0001% FPR",
+                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 0.0001% of non-members to be misclassified as members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk. Very low FPR levels need large numbers of non-members to estimate reliably."
+            },
+            "TPR @ 0.001% FPR": {
+                "label": "TPR at 0.001% FPR",
+                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 0.001% of non-members to be misclassified as members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk. Very low FPR levels need large numbers of non-members to estimate reliably."
+            },
+            "TPR @ 0.01% FPR": {
+                "label": "TPR at 0.01% FPR",
+                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 0.01% of non-members to be misclassified as members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            "TPR @ 0.1% FPR": {
+                "label": "TPR at 0.1% FPR",
+                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 0.1% of non-members to be misclassified as members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            "TPR @ 1% FPR": {
+                "label": "TPR at 1% FPR",
+                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 1% of non-members to be misclassified as members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            "TPR @ 5% FPR": {
+                "label": "TPR at 5% FPR",
+                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 5% of non-members to be misclassified as members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            "alpha": {
+                "label": "Alpha (Target False Positive Rate)",
+                "description": "The target false positive rate on non-members that the QMIA attack was configured to achieve, recorded in the report for comparison with the observed rate.",
+                "units": "proportion",
+                "higher_is_better": null,
+                "category": "configuration",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [],
+                "notes": "Configuration value echoed into the report, not a measured result."
+            },
+            "arrays_file": {
+                "label": "Arrays File",
+                "description": "Path to the file holding the attack's full output arrays, such as per-record scores and membership labels.",
+                "units": null,
+                "higher_is_better": null,
+                "category": "metadata",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": "File path string, not a measured value."
+            },
+            "calibration_ok": {
+                "label": "Calibration OK",
+                "description": "Whether the attack's observed false positive rate on public non-members is close enough to the target rate (alpha) for its results to be trusted.",
+                "units": null,
+                "higher_is_better": true,
+                "category": "mia_calibration",
+                "typical_range": null,
+                "allowed_aggregations": [
+                    "count"
+                ],
+                "notes": "Boolean flag; False means the attack's results should be treated with caution."
+            },
+            "details": {
+                "label": "Details",
+                "description": "Additional attack-specific information that supports the headline metrics.",
+                "units": null,
+                "higher_is_better": null,
+                "category": "metadata",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": "Free-form nested structure; contents vary by attack."
+            },
+            "gen_error_risk": {
+                "label": "Generalisation Error Risk",
+                "description": "Whether the gap between the target model's training and test performance is large enough to indicate a membership inference risk.",
+                "units": null,
+                "higher_is_better": false,
+                "category": "structural_risk",
+                "typical_range": null,
+                "allowed_aggregations": [
+                    "count"
+                ],
+                "notes": "Boolean risk flag; True indicates a potential vulnerability."
+            },
+            "generalisation_gap": {
+                "label": "Generalisation Gap",
+                "description": "The difference between the target model's training accuracy and test accuracy. A large gap suggests overfitting, which makes members easier to tell apart from non-members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "model_performance",
+                "typical_range": [-1, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Usually positive; negative values mean the model scores better on test data than on training data."
+            },
+            "observed_public_fpr": {
+                "label": "Observed Public FPR",
+                "description": "The false positive rate the QMIA attack actually achieved on public non-member data, for comparison with the target rate (alpha).",
+                "units": "proportion",
+                "higher_is_better": null,
+                "category": "mia_calibration",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Neither higher nor lower is better; closer to alpha indicates a well-calibrated attack."
+            },
+            "p_thresh": {
+                "label": "p-value Threshold",
+                "description": "The p-value below which the attack's AUC is reported as significantly better than random guessing.",
+                "units": null,
+                "higher_is_better": null,
+                "category": "configuration",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [],
+                "notes": "Configuration value echoed into the report, not a measured result."
+            },
+            "smallgroup_risk": {
+                "label": "Small Group Risk",
+                "description": "Whether the model produces any group of training records with a label count greater than zero but below the safe threshold, which could disclose information about a small number of individuals.",
+                "units": null,
+                "higher_is_better": false,
+                "category": "structural_risk",
+                "typical_range": null,
+                "allowed_aggregations": [
+                    "count"
+                ],
+                "notes": "Boolean structural-attack risk flag; True indicates a potential vulnerability."
+            },
+            "test_acc": {
+                "label": "Test Accuracy",
+                "description": "The target model's accuracy on held-out data that was not used in training.",
+                "units": "proportion",
+                "higher_is_better": true,
+                "category": "model_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": null
+            },
+            "train_acc": {
+                "label": "Training Accuracy",
+                "description": "The target model's accuracy on its own training data.",
+                "units": "proportion",
+                "higher_is_better": null,
+                "category": "model_performance",
+                "typical_range": [0, 1],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Not better when higher on its own; read it alongside test_acc, as a much higher training accuracy indicates overfitting."
             }
         },
         "pattern_metrics": [
@@ -512,6 +939,132 @@
     "parameter_catalog": {
         "version": "params_v1",
         "parameters": {
+            "attacks": {
+                "label": "Attacks",
+                "description": "The list of attacks to run against the target model, each with its own configuration.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "behaviour": {
+                "label": "Behaviour",
+                "description": "What the tool does when a risk threshold is breached, for example only report the risk, or flag the model as failing the check.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "k_threshold": {
+                "label": "k-Anonymity Threshold",
+                "description": "The minimum number of training records that must share the same model behaviour or prediction group. Groups smaller than this are flagged as a disclosure risk.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "keep_separate": {
+                "label": "Keep Results Separate",
+                "description": "Whether each attack's results are kept in separate reports rather than combined into a single summary.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "mia_threshold": {
+                "label": "MIA Risk Threshold",
+                "description": "The membership inference attack performance (for example AUC) above which the target model is considered at risk of disclosing training data.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "report_dir": {
+                "label": "Report Directory",
+                "description": "The directory where attack reports and other outputs are written.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "alpha": {
+                "label": "Alpha (Target False Positive Rate)",
+                "description": "The target false positive rate for non-members in the quantile regression membership inference attack (QMIA). The attack sets its decision threshold at the (1 - alpha) quantile of the non-member score distribution.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "attack_model_param_grid": {
+                "label": "Attack Model Parameter Grid",
+                "description": "The hyperparameter values to search over when tuning the attack model.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "attack_name": {
+                "label": "Attack Name",
+                "description": "The identifier of the attack to run, for example 'lira', 'qmia' or 'structural'.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "max_iter": {
+                "label": "Maximum Iterations",
+                "description": "The maximum number of boosting iterations used to fit the quantile regressor in the QMIA attack.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "random_state": {
+                "label": "Random State",
+                "description": "The seed for random number generation, so that attack results can be reproduced.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "risk_appetite_config": {
+                "label": "Risk Appetite Configuration",
+                "description": "Path to a YAML file setting out the TRE's risk appetite. It supplies the disclosure thresholds used by structural attacks, including the safe threshold and safe degrees of freedom threshold.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "safe_dof_threshold": {
+                "label": "Safe Degrees of Freedom Threshold",
+                "description": "The minimum acceptable residual degrees of freedom, calculated as the number of training records minus the number of model parameters. A model below this value is flagged as a disclosure risk because it may have enough capacity to memorise its training data.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "safe_threshold": {
+                "label": "Safe Threshold",
+                "description": "The minimum group size used in structural risk checks. A model is flagged if any group of training records it treats identically is smaller than this value, or if any label count within a group is greater than zero but below it.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "search_n_iter": {
+                "label": "Search Iterations",
+                "description": "The number of hyperparameter combinations to try when tuning the attack model with a random search.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "search_type": {
+                "label": "Search Type",
+                "description": "The strategy used to tune the attack model's hyperparameters, for example an exhaustive grid search or a random search.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "signal": {
+                "label": "Signal",
+                "description": "The per-record score taken from the target model's output and used by the attack to separate members from non-members, for example predicted confidence, loss or logit.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
+            "tuning_metric": {
+                "label": "Tuning Metric",
+                "description": "The metric optimised when tuning the attack model's hyperparameters, for example AUC.",
+                "parameter_scope": null,
+                "value_type": null,
+                "notes": null
+            },
             "n_reps": {
                 "label": "Number of repetitions",
                 "description": "Number of independent repetitions used to estimate variability.",
