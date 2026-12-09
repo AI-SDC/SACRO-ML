@@ -1216,6 +1216,24 @@
     "attack_catalog": {
         "version": "attacks_sacroml_v1",
         "attacks": {
+            "Classifier Attack": {
+                "label": null,
+                "description": null,
+                "attack_category": null,
+                "key_metrics": null
+            },
+            "QMIA Attack": {
+                "label": null,
+                "description": null,
+                "attack_category": null,
+                "key_metrics": null
+            },
+            "Threshold attack": {
+                "label": null,
+                "description": null,
+                "attack_category": null,
+                "key_metrics": null
+            },
             "WorstCase attack": {
                 "label": "Worst\u2011Case Membership Inference Attack",
                 "description": "Assumes the attacker has maximal auxiliary knowledge.",
