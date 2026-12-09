@@ -1,45 +1,44 @@
 {
     "glossary": {
         "version": "glossary_sacroml_v1",
-        "definitions":
-            {
-                "target-model": {
-                    "label": "Target Model",
-                    "definition": "The trained machine learning model being assessed for privacy risk."
-                },
-                "attack": {
-                    "label": "Attack",
-                    "definition": "An attempt to infer information about a target model's training data using only access to the model, such as its outputs, predictions or parameters. Examples include membership inference (deciding whether a specific record was used in training), attribute inference (recovering unknown values for a known record) and data reconstruction."
-                },
-                "membership-inference-attack": {
-                    "label": "Membership Inference Attack (MIA)",
-                    "definition": "An attack that aims to decide, for a given record, whether it was a member of the target model's training set."
-                },
-                "member": {
-                    "label": "Member",
-                    "definition": "A record that was included in the target model's training set."
-                },
-                "non-member": {
-                    "label": "Non-member",
-                    "definition": "A record from the same population that was not included in the target model's training set."
-                },
-                "attack-training-set": {
-                    "label": "Attack Training Set",
-                    "definition": "A labelled dataset of members and non-members, used to train or calibrate an attack model. Each example is typically the target (or shadow) model's output for a record, labelled with that record's membership status."
-                },
-                "shadow-model": {
-                    "label": "Shadow Model",
-                    "definition": "A model trained by the attacker to mimic the target model, on data whose membership is known. It is used to create an attack training set when the target's own training data isn't available."
-                },
-                "attack-model": {
-                    "label": "Attack Model",
-                    "definition": "A classifier trained on the attack training set to predict whether a record is a member or a non-member from the model's output for that record."
-                },
-                "attack-performance": {
-                    "label": "Attack Performance",
-                    "definition": "How well an attack succeeds, measured on records not used to build it. For a membership inference attack this is usually AUC, true positive rate (TPR) at a low false positive rate (FPR), or advantage (TPR - FPR). Performance no better than random guessing (AUC of about 0.5) suggests low disclosure risk, and higher values suggest greater risk."
-                }
+        "definitions": {
+            "target-model": {
+                "label": "Target Model",
+                "definition": "The trained machine learning model being assessed for privacy risk."
+            },
+            "attack": {
+                "label": "Attack",
+                "definition": "An attempt to infer information about a target model's training data using only access to the model, such as its outputs, predictions or parameters. Examples include membership inference (deciding whether a specific record was used in training), attribute inference (recovering unknown values for a known record) and data reconstruction."
+            },
+            "membership-inference-attack": {
+                "label": "Membership Inference Attack (MIA)",
+                "definition": "An attack that aims to decide, for a given record, whether it was a member of the target model's training set."
+            },
+            "member": {
+                "label": "Member",
+                "definition": "A record that was included in the target model's training set."
+            },
+            "non-member": {
+                "label": "Non-member",
+                "definition": "A record from the same population that was not included in the target model's training set."
+            },
+            "attack-training-set": {
+                "label": "Attack Training Set",
+                "definition": "A labelled dataset of members and non-members, used to train or calibrate an attack model. Each example is typically the target (or shadow) model's output for a record, labelled with that record's membership status."
+            },
+            "shadow-model": {
+                "label": "Shadow Model",
+                "definition": "A model trained by the attacker to mimic the target model, on data whose membership is known. It is used to create an attack training set when the target's own training data isn't available."
+            },
+            "attack-model": {
+                "label": "Attack Model",
+                "definition": "A classifier trained on the attack training set to predict whether a record is a member or a non-member from the model's output for that record."
+            },
+            "attack-performance": {
+                "label": "Attack Performance",
+                "definition": "How well an attack succeeds, measured on records not used to build it. For a membership inference attack this is usually AUC, true positive rate (TPR) at a low false positive rate (FPR), or advantage (TPR - FPR). Performance no better than random guessing (AUC of about 0.5) suggests low disclosure risk, and higher values suggest greater risk."
             }
+        }
     },
     "metric_catalog": {
         "version": "metrics_sacroml_v1",
@@ -579,7 +578,10 @@
                 "units": "proportion",
                 "higher_is_better": false,
                 "category": "mia_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -594,7 +596,10 @@
                 "units": "proportion",
                 "higher_is_better": false,
                 "category": "mia_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -609,7 +614,10 @@
                 "units": "proportion",
                 "higher_is_better": false,
                 "category": "mia_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -624,7 +632,10 @@
                 "units": "proportion",
                 "higher_is_better": false,
                 "category": "mia_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -639,7 +650,10 @@
                 "units": "proportion",
                 "higher_is_better": false,
                 "category": "mia_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -654,7 +668,10 @@
                 "units": "proportion",
                 "higher_is_better": false,
                 "category": "mia_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -669,7 +686,10 @@
                 "units": "proportion",
                 "higher_is_better": false,
                 "category": "mia_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -684,7 +704,10 @@
                 "units": "proportion",
                 "higher_is_better": false,
                 "category": "mia_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -699,7 +722,10 @@
                 "units": "proportion",
                 "higher_is_better": false,
                 "category": "mia_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -714,7 +740,10 @@
                 "units": "proportion",
                 "higher_is_better": false,
                 "category": "mia_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -729,7 +758,10 @@
                 "units": "proportion",
                 "higher_is_better": false,
                 "category": "mia_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -744,7 +776,10 @@
                 "units": "proportion",
                 "higher_is_better": false,
                 "category": "mia_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -759,7 +794,10 @@
                 "units": "proportion",
                 "higher_is_better": null,
                 "category": "configuration",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [],
                 "notes": "Configuration value echoed into the report, not a measured result."
             },
@@ -813,7 +851,10 @@
                 "units": "proportion",
                 "higher_is_better": false,
                 "category": "model_performance",
-                "typical_range": [-1, 1],
+                "typical_range": [
+                    -1,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -828,7 +869,10 @@
                 "units": "proportion",
                 "higher_is_better": null,
                 "category": "mia_calibration",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -843,7 +887,10 @@
                 "units": null,
                 "higher_is_better": null,
                 "category": "configuration",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [],
                 "notes": "Configuration value echoed into the report, not a measured result."
             },
@@ -865,7 +912,10 @@
                 "units": "proportion",
                 "higher_is_better": true,
                 "category": "model_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
@@ -880,7 +930,10 @@
                 "units": "proportion",
                 "higher_is_better": null,
                 "category": "model_performance",
-                "typical_range": [0, 1],
+                "typical_range": [
+                    0,
+                    1
+                ],
                 "allowed_aggregations": [
                     "mean",
                     "median",
