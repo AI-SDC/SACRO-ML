@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional, Sequence, Union
+from collections.abc import Sequence
+from typing import Any
 
 import numpy as np
 
@@ -42,11 +43,11 @@ class ReportMetric:
         name: str,
         label: str,
         description: str,
-        units: Optional[str],
+        units: str | None,
         higher_is_better: bool,
-        category: Optional[str],
-        typical_range: Optional[str],
-        notes: Optional[str],
+        category: str | None,
+        typical_range: str | None,
+        notes: str | None,
         allowed_aggregations: Sequence[str],
     ) -> None:
         """
@@ -82,17 +83,16 @@ class ReportMetric:
             List of aggregation types allowed for this metric
             (e.g. ["mean", "min", "max", "var"]).
         """
-
         self.name: str = name
         self.label: str = label
         self.description: str = description
-        self.units: Optional[str] = units
+        self.units: str | None = units
         self.higher_is_better: bool = higher_is_better
-        self.category: Optional[str] = category
-        self.typical_range: Optional[str] = typical_range
-        self.notes: Optional[str] = notes
+        self.category: str | None = category
+        self.typical_range: str | None = typical_range
+        self.notes: str | None = notes
         self.allowed_aggregations: list[str] = list(allowed_aggregations)
-    
+
     def __str__(self) -> str:
         """
         Return a user-friendly string representation.
@@ -126,9 +126,6 @@ class ReportMetric:
         )
 
 
-
-
-
 class ReportResult:
     """
     Represents the value of a metric for a specific context.
@@ -146,8 +143,8 @@ class ReportResult:
     def __init__(
         self,
         metric: ReportMetric,
-        value: Union[Any, Dict[str, float], List[float]],
-        context: Optional[Dict[str, Any]] = None,
+        value: Any | dict[str, float] | list[float],
+        context: dict[str, Any] | None = None,
     ) -> None:
         """
         Initialise a report result.
@@ -165,8 +162,8 @@ class ReportResult:
             applies (e.g. feature name, data split, attribute type).
         """
         self.metric: ReportMetric = metric
-        self.value: Union[Any, Dict[str, float], List[float]] = value
-        self.context: Dict[str, Any] = context or {}
+        self.value: Any | dict[str, float] | list[float] = value
+        self.context: dict[str, Any] = context or {}
 
     def is_aggregate(self) -> bool:
         """
@@ -210,12 +207,8 @@ class ReportResult:
         str
             Unambiguous representation of the result.
         """
-        return (
-            f"ReportResult("
-            f"metric='{self.metric}', "
-            f"value='{self.value}'"
-            f")"
-        )
+        return f"ReportResult(metric='{self.metric}', value='{self.value}')"
+
 
 class ReportParameter:
     """
@@ -271,7 +264,7 @@ class ReportParameter:
             f"description='{self.description}'"
             f")"
         )
-    
+
 
 class ReportParameterInstance:
     """
@@ -326,7 +319,7 @@ class ReportInstance:
         self,
         id: str,
         number: int,
-        results: Dict[str, ReportResult],
+        results: dict[str, ReportResult],
     ) -> None:
         """
         Initialise a report instance.
@@ -345,7 +338,7 @@ class ReportInstance:
         """
         self.id: str = id
         self.number: int = number
-        self.results: Dict[str, ReportResult] = results
+        self.results: dict[str, ReportResult] = results
 
     def __repr__(self) -> str:
         """
@@ -364,6 +357,7 @@ class ReportInstance:
             f")"
         )
 
+
 class ReportAttackCategory:
     """
     Represents a high-level category grouping related attack types.
@@ -376,7 +370,7 @@ class ReportAttackCategory:
         self,
         name: str,
         label: str,
-        description: Optional[str],
+        description: str | None,
         order: int,
     ) -> None:
         """
@@ -399,7 +393,7 @@ class ReportAttackCategory:
         """
         self.name: str = name
         self.label: str = label
-        self.description: Optional[str] = description
+        self.description: str | None = description
         self.order: int = order
 
     def __repr__(self) -> str:
@@ -420,6 +414,7 @@ class ReportAttackCategory:
             f")"
         )
 
+
 class ReportAttackType:
     """
     Represents a specific type of attack within an attack category.
@@ -432,10 +427,10 @@ class ReportAttackType:
         self,
         name: str,
         label: str,
-        description: Optional[str],
-        category: Optional[ReportAttackCategory],
-        parameters: Dict[str, ReportParameter],
-        key_metrics: Dict[str, ReportMetric],
+        description: str | None,
+        category: ReportAttackCategory | None,
+        parameters: dict[str, ReportParameter],
+        key_metrics: dict[str, ReportMetric],
     ) -> None:
         """
         Initialise an attack type.
@@ -464,10 +459,10 @@ class ReportAttackType:
         """
         self.name: str = name
         self.label: str = label
-        self.description: Optional[str] = description
-        self.category: Optional[ReportAttackCategory] = category
-        self.parameters: Dict[str, ReportParameter] = parameters
-        self.key_metrics: Dict[str, ReportMetric] = key_metrics
+        self.description: str | None = description
+        self.category: ReportAttackCategory | None = category
+        self.parameters: dict[str, ReportParameter] = parameters
+        self.key_metrics: dict[str, ReportMetric] = key_metrics
 
     def __str__(self) -> str:
         """
@@ -519,9 +514,9 @@ class ReportExperiment:
         log_time: str,
         attack_type: ReportAttackType,
         description: str | None,
-        parameters: Dict[str, ReportParameterInstance],
-        instances: Dict[str, ReportInstance],
-        global_metrics: Dict[str, ReportResult]
+        parameters: dict[str, ReportParameterInstance],
+        instances: dict[str, ReportInstance],
+        global_metrics: dict[str, ReportResult],
     ) -> None:
         """
         Initialise a report experiment.
@@ -548,22 +543,21 @@ class ReportExperiment:
 
         global_metrics : dict[str, ReportResult]
             Mapping of metric names to global (non-aggregated) results.
-
         """
         self.id: str = id
         self.log_time: str = log_time
         self.attack_type: ReportAttackType = attack_type
         self.description: str | None = description
-        self.parameters: Dict[str, ReportParameterInstance] = parameters
-        self.instances: Dict[str, ReportInstance] = instances
-        self.global_metrics: Dict[str, ReportResult] = global_metrics
-        self.aggregate_metrics: Dict[str, ReportResult] = {}
+        self.parameters: dict[str, ReportParameterInstance] = parameters
+        self.instances: dict[str, ReportInstance] = instances
+        self.global_metrics: dict[str, ReportResult] = global_metrics
+        self.aggregate_metrics: dict[str, ReportResult] = {}
 
         self.compute_aggregations()
 
-        self.visualisations: List[Visualisation] = []
+        self.visualisations: list[Visualisation] = []
 
-    def instance_results(self, result_key: str) -> List:
+    def instance_results(self, result_key: str) -> list:
         """
         Retrieve per-instance metric values for a given metric key.
 
@@ -578,8 +572,7 @@ class ReportExperiment:
             List of metric values (one per instance).
         """
         return [
-            instance.results[result_key].value
-            for instance in self.instances.values()
+            instance.results[result_key].value for instance in self.instances.values()
         ]
 
     def compute_aggregations(self) -> None:
@@ -616,7 +609,7 @@ class ReportExperiment:
 
                 self.aggregate_metrics[key] = result
 
-    def instance_metric_keys(self) -> List[str]:
+    def instance_metric_keys(self) -> list[str]:
         """
         Return the set of metric keys available at the instance level.
 
@@ -629,5 +622,3 @@ class ReportExperiment:
             return []
 
         return list(next(iter(self.instances.values())).results.keys())
-
-    

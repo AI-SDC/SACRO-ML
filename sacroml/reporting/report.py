@@ -1,36 +1,31 @@
 """Code for automatic report generation."""
 
-
 from __future__ import annotations
 
 import datetime
 import json
 import os
 import re
-from typing import Any, Dict
+from importlib import resources
+from typing import Any
 
 import yaml
 from jinja2 import Environment, FileSystemLoader
-from importlib import resources
 
 from sacroml.reporting.models import (
-    ReportMetric,
-    ReportResult,
-    ReportParameter,
-    ReportParameterInstance,
-    ReportInstance,
     ReportAttackCategory,
     ReportAttackType,
     ReportExperiment,
+    ReportInstance,
+    ReportMetric,
+    ReportParameter,
+    ReportParameterInstance,
+    ReportResult,
 )
-
-
-
-from sacroml.reporting.visualisations import (
-    ROCPlot
-)
+from sacroml.reporting.visualisations import ROCPlot
 
 NON_METRIC_FIELDS = {"details"}
+
 
 class Report:
     """
@@ -42,11 +37,7 @@ class Report:
     - Rendering the final report via Jinja templates
     """
 
-    def __init__(
-        self,
-        report_json: str,
-        report_yaml: str
-    ) -> None:
+    def __init__(self, report_json: str, report_yaml: str) -> None:
         """
         Initialise the report.
 
@@ -57,10 +48,9 @@ class Report:
 
         report_yaml : str
             Path to the configuration YAML file.
-
         """
-        self.report_dict: Dict[str, Any] = self.load_report_json(report_json)
-        self.report_config: Dict[str, Any] = self.load_report_yaml(report_yaml)
+        self.report_dict: dict[str, Any] = self.load_report_json(report_json)
+        self.report_config: dict[str, Any] = self.load_report_yaml(report_yaml)
 
         self.report_md: str | None = None
         self.report_output_folder_name: str | None = None
@@ -73,22 +63,21 @@ class Report:
     # Loaders
     # ---------------------------------------------------------------------
 
-    def load_report_json(self, report_json: str) -> Dict[str, Any]:
+    def load_report_json(self, report_json: str) -> dict[str, Any]:
         """Load JSON report file."""
         with open(report_json, encoding="utf-8") as f:
             return json.load(f)
 
-    def load_report_yaml(self, report_yaml: str) -> Dict[str, Any]:
+    def load_report_yaml(self, report_yaml: str) -> dict[str, Any]:
         """Load YAML configuration file."""
         with open(report_yaml, encoding="utf-8") as f:
             return yaml.safe_load(f)
-
 
     # ---------------------------------------------------------------------
     # Processing helpers
     # ---------------------------------------------------------------------
 
-    def process_parameter(self, id: str, data: Dict[str, Any]) -> ReportParameter:
+    def process_parameter(self, id: str, data: dict[str, Any]) -> ReportParameter:
         return ReportParameter(
             name=id,
             label=data["label"],
@@ -98,7 +87,7 @@ class Report:
     def process_attack_category(
         self,
         id: str,
-        data: Dict[str, Any],
+        data: dict[str, Any],
     ) -> ReportAttackCategory:
         return ReportAttackCategory(
             name=id,
@@ -110,7 +99,7 @@ class Report:
     def process_attack_type(
         self,
         id: str,
-        data: Dict[str, Any],
+        data: dict[str, Any],
     ) -> ReportAttackType:
         return ReportAttackType(
             name=id,
@@ -121,10 +110,7 @@ class Report:
                 k: self.process_parameter(k, v)
                 for k, v in data["attack_params"].items()
             },
-            key_metrics={
-                x: self.resolve_metric(x)
-                for x in data["key_metrics"]
-            },
+            key_metrics={x: self.resolve_metric(x) for x in data["key_metrics"]},
         )
 
     def process_parameter_instance(
@@ -146,7 +132,7 @@ class Report:
     def process_instance(
         self,
         id: str,
-        data: Dict[str, Any],
+        data: dict[str, Any],
     ) -> ReportInstance:
 
         results = {}
@@ -159,14 +145,14 @@ class Report:
 
         return ReportInstance(
             id=id,
-            number=int(id.split("_")[-1]),
+            number=int(id.rsplit("_", maxsplit=1)[-1]),
             results=results,
         )
-    
+
     def process_experiment(
         self,
         id: str,
-        data: Dict[str, Any],
+        data: dict[str, Any],
     ) -> ReportExperiment:
         return ReportExperiment(
             id=id,
@@ -179,19 +165,19 @@ class Report:
             },
             instances={
                 k: self.process_instance(k, v)
-                for k, v in data["attack_experiment_logger"]["attack_instance_logger"].items()
+                for k, v in data["attack_experiment_logger"][
+                    "attack_instance_logger"
+                ].items()
             },
             global_metrics={
                 k: self.process_result(k, v)
                 for k, v in data["metadata"].get("global_metrics", {}).items()
                 if k not in NON_METRIC_FIELDS
-            }
+            },
         )
 
     def resolve_metric(self, id: str) -> ReportMetric:
-        """
-        Resolve a metric by ID, including pattern-matched metrics.
-        """
+        """Resolve a metric by ID, including pattern-matched metrics."""
         if id in self.metrics:
             return self.metrics[id]
 
@@ -213,7 +199,7 @@ class Report:
 
         raise KeyError(f"Metric '{id}' not found")
 
-    def process_metric(self, id: str, data: Dict[str, Any]) -> ReportMetric:
+    def process_metric(self, id: str, data: dict[str, Any]) -> ReportMetric:
         return ReportMetric(
             name=id,
             label=data["label"],
@@ -251,14 +237,15 @@ class Report:
 
         self.categories = {
             k: self.process_attack_category(k, v)
-            for k, v in self.report_dict["attack_category_catalog"]["categories"].items()
+            for k, v in self.report_dict["attack_category_catalog"][
+                "categories"
+            ].items()
         }
 
         self.attack_types = {
             k: self.process_attack_type(k, v)
             for k, v in self.report_dict["attack_catalog"]["attacks"].items()
         }
-
 
         self.experiments = {}
 
@@ -270,7 +257,6 @@ class Report:
                 continue
 
             self.experiments[exp_id] = self.process_experiment(exp_id, exp_data)
-
 
     def consume_config(self) -> None:
         """Load report-level metadata."""
@@ -289,7 +275,6 @@ class Report:
     # Render visualisations
     # ---------------------------------------------------------------------
 
-    
     def render_visualisations(self, output_dir: str) -> None:
         """
         Generate and save visualisation plots for all experiments.
@@ -324,18 +309,14 @@ class Report:
                     vis.plot(output_dir=figures_dir)
                     experiment.visualisations.append(vis)
 
-
-
-
     # ---------------------------------------------------------------------
     # Jinja rendering
     # ---------------------------------------------------------------------
 
     def create_jinja_env(self) -> Environment:
         """Create Jinja environment."""
-
         templates_dir = resources.files("sacroml.reporting") / "templates"
-        
+
         return Environment(
             loader=FileSystemLoader(str(templates_dir)),
             autoescape=False,
@@ -371,5 +352,3 @@ class Report:
             report=self,
             output_dir=output_dir,
         )
-    
-    

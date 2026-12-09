@@ -1,4 +1,3 @@
-
 """
 ROC visualisation for reporting.
 
@@ -12,19 +11,16 @@ on log-scaled axes to emphasise regions of low false positive rate.
 
 from __future__ import annotations
 
-
 import os
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 from sacroml.reporting.visualisations.base import Visualisation
 
 
 class ROCPlot(Visualisation):
-    """
-    Log-scale ROC (Receiver Operating Characteristic) plot.
-    """
+    """Log-scale ROC (Receiver Operating Characteristic) plot."""
 
     visualisation_tag: str = "roc"
     title: str = "Log ROC"
@@ -86,4 +82,3 @@ class ROCPlot(Visualisation):
         plt.close()
 
         return f"figures/{filename}"
-    

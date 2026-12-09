@@ -116,7 +116,7 @@ from sacroml.reporting.report import Report
 
 report = Report(
     report_json="report_input/attack_report.json",
-    report_yaml="report_input/report.yaml"
+    report_yaml="report_input/report.yaml",
 )
 
 # Generate plots
@@ -136,8 +136,6 @@ with open(out_path, "w", encoding="utf-8") as f:
     f.write(output)
 
 print(f"Report written to {out_path}")
-
-
 ```
 
 ### 4. Output

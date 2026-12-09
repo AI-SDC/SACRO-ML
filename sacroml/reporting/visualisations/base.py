@@ -1,4 +1,3 @@
-
 """
 Base classes and shared functionality for report visualisations.
 
@@ -25,9 +24,10 @@ import re
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
+import matplotlib.pyplot as plt
+
 # Third-party
 import numpy as np
-import matplotlib.pyplot as plt
 
 if TYPE_CHECKING:
     from sacroml.reporting.models import ReportExperiment
@@ -132,9 +132,7 @@ class Visualisation(ABC):
         instance_lw: float = 0.5,
         mean_lw: float = 2.0,
     ) -> None:
-        """
-        Plot per-instance curves and their mean, interpolated onto a shared x-grid.
-        """
+        """Plot per-instance curves and their mean, interpolated onto a shared x-grid."""
         y_curves = self.experiment.instance_results(y_key)
         x_curves = self.experiment.instance_results(x_key)
 
