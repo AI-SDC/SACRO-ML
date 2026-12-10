@@ -27,15 +27,8 @@ from sacroml.reporting.visualisations import ROCPlot
 
 @pytest.fixture(name="dummy_report_setup")
 def fixture_dummy_report_setup():
-    """Create a Report object without calling any methods in the __init__
-    so they can be tested individually.
-    """
-
-    def __init__(self):
-        pass
-
-    with patch.object(Report, "__init__", __init__):
-        return Report()
+    """Create a Report object for testing."""
+    return Report.__new__(Report)
 
 
 class TestReporting:
@@ -48,7 +41,9 @@ class TestReporting:
             "n_reps",
             {
                 "label": "Number of repetitions",
-                "description": "Number of independent repetitions used to estimate variability.",
+                "description": (
+                    "Number of independent repetitions used to estimate variability."
+                ),
                 "parameter_scope": "attack",
                 "value_type": "integer",
                 "notes": "",
@@ -76,9 +71,9 @@ class TestReporting:
 
         assert attack_category.name == "structural"
         assert attack_category.label == "Structural attacks"
-        assert (
-            attack_category.description
-            == "Attacks exploiting deterministic or structural properties of the target model."
+        assert attack_category.description == (
+            "Attacks exploiting deterministic or structural "
+            "properties of the target model."
         )
         assert attack_category.order == 10
 
@@ -310,14 +305,15 @@ class TestReporting:
         assert result is metric
 
     def test_resolve_metric_pattern(self, dummy_report_setup):
-        """Test resolving a metric where the metric is not
-        explicitly listed but the name matches one of the regex patterns.
-        """
+        """Test metric resolution using a regex pattern."""
         report = dummy_report_setup
         example_pattern = {
             "pattern": "^(FMAX|FMIN|FDIF|PDIF)[0-9]+$",
             "label_template": "{metric_name}",
-            "description": "Threshold-based extremum or difference metric computed at a specified operating point.",
+            "description": (
+                "Threshold-based extremum or difference metric "
+                "computed at a specified operating point."
+            ),
             "units": None,
             "higher_is_better": True,
             "category": "threshold_analysis",
@@ -334,9 +330,9 @@ class TestReporting:
         result = report.resolve_metric("FMAX01")
         assert result.label == "FMAX01"
         assert result.name == "FMAX01"
-        assert (
-            result.description
-            == "Threshold-based extremum or difference metric computed at a specified operating point."
+        assert result.description == (
+            "Threshold-based extremum or difference metric "
+            "computed at a specified operating point."
         )
         assert result.units is None
         assert result.higher_is_better is True
@@ -349,9 +345,7 @@ class TestReporting:
         assert result.allowed_aggregations == ["mean", "min", "max"]
 
     def test_resolve_metric_not_found(self, dummy_report_setup):
-        """Test resolve metric where the provided key does not match either
-        an explicit metric or a pattern.
-        """
+        """Test resolve metric where the provided key does not match."""
         report = dummy_report_setup
 
         report.metrics = {}
@@ -427,9 +421,7 @@ class TestReporting:
         assert result == expected
 
     def test_report_init(self):
-        """Test initialisation of the report class calls expected methods
-        and generates a reasonable timestamp.
-        """
+        """Test initialisation of the report class."""
         with (
             patch.object(
                 Report, "load_report_json", return_value={"test_json": "json_data"}
@@ -614,9 +606,16 @@ class TestModels:
             allowed_aggregations=["mean", "min", "max", "stddev", "var"],
         )
         assert test_metric.__str__() == "ReportMetric: True Positive Rate"
-        assert (
-            test_metric.__repr__()
-            == "ReportMetric(name='TPR', label='True Positive Rate', description='Fraction of true members correctly identified.', units='None', higher_is_better=True, category='performance', typical_range='[0.0, 1.0]')"
+        assert test_metric.__repr__() == (
+            "ReportMetric("
+            "name='TPR', "
+            "label='True Positive Rate', "
+            "description='Fraction of true members correctly identified.', "
+            "units='None', "
+            "higher_is_better=True, "
+            "category='performance', "
+            "typical_range='[0.0, 1.0]'"
+            ")"
         )
 
     def test_report_result_scalar(self):
@@ -665,9 +664,13 @@ class TestModels:
         assert (
             test_parameter.__str__() == "ReportParameter: Number of dummy repetitions"
         )
-        assert (
-            test_parameter.__repr__()
-            == "ReportParameter(name='n_dummy_reps', label='Number of dummy repetitions', description='Number of dummy or null repetitions used for baseline estimation.')"
+        assert test_parameter.__repr__() == (
+            "ReportParameter("
+            "name='n_dummy_reps', "
+            "label='Number of dummy repetitions', "
+            "description='Number of dummy or null repetitions "
+            "used for baseline estimation.'"
+            ")"
         )
 
     def test_report_parameter_instance(self):
@@ -697,12 +700,20 @@ class TestModels:
         test_category = ReportAttackCategory(
             name="structural",
             label="Structural Attack",
-            description="Attacks exploiting deterministic or structural properties of the target model.",
+            description=(
+                "Attacks exploiting deterministic or structural "
+                "properties of the target model."
+            ),
             order=0,
         )
-        assert (
-            test_category.__repr__()
-            == "ReportAttackCategory(name='structural', label='Structural Attack', description='Attacks exploiting deterministic or structural properties of the target model.', order=0)"
+        assert test_category.__repr__() == (
+            "ReportAttackCategory("
+            "name='structural', "
+            "label='Structural Attack', "
+            "description='Attacks exploiting deterministic or structural "
+            "properties of the target model.', "
+            "order=0"
+            ")"
         )
 
     def test_report_attack_type(self):
@@ -726,9 +737,16 @@ class TestModels:
             test_attack_type.__str__()
             == "ReportAttackType: Classifier Membership Inference Attack"
         )
-        assert (
-            test_attack_type.__repr__()
-            == "ReportAttackType(name='ClassifierAttack attack', label='Classifier Membership Inference Attack', description='Assumes the attacker has maximal auxiliary knowledge.', category='Probabilistic', parameters=['n_reps'], key_metrics=['TPR'])"
+        assert test_attack_type.__repr__() == (
+            "ReportAttackType("
+            "name='ClassifierAttack attack', "
+            "label='Classifier Membership Inference Attack', "
+            "description='Assumes the attacker has maximal auxiliary "
+            "knowledge.', "
+            "category='Probabilistic', "
+            "parameters=['n_reps'], "
+            "key_metrics=['TPR']"
+            ")"
         )
 
     def test_report_experiment(self):
@@ -856,16 +874,12 @@ class TestROC:
         assert Path(test_roc.plot_path()) == Path("figures") / expected_name
 
     def test_visualisation_applies_to_experiment(self, dummy_roc_setup):
-        """Test that visualisation_applies_to_experiment() returns True when
-        the instance metrics contain 'tpr' and 'fpr'.
-        """
+        """Test visualisation_applies_to_experiment() with metrics."""
         test_roc = dummy_roc_setup
         assert test_roc.visualisation_applies_to_experiment() is True
 
     def test_visualisation_does_not_apply_without_required_metrics(self):
-        """Test that visualisation_applies_to_experiment() returns False when
-        the instance metrics do not contain both 'tpr' and 'fpr'.
-        """
+        """Test visualisation_applies_to_experiment() with missing metric."""
         mock_exp = Mock(spec=ReportExperiment)
         mock_exp.instance_metric_keys.return_value = ["fpr"]
         roc = ROCPlot(mock_exp)

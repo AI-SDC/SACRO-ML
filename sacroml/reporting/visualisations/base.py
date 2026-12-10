@@ -132,7 +132,7 @@ class Visualisation(ABC):
         instance_lw: float = 0.5,
         mean_lw: float = 2.0,
     ) -> None:
-        """Plot per-instance curves and their mean, interpolated onto a shared x-grid."""
+        """Plot per-instance curves and their mean onto a shared x-grid."""
         y_curves = self.experiment.instance_results(y_key)
         x_curves = self.experiment.instance_results(x_key)
 

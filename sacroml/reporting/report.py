@@ -326,7 +326,7 @@ class Report:
 
         return Environment(
             loader=FileSystemLoader(str(templates_dir)),
-            autoescape=False,
+            autoescape=False,  # noqa: S701 - generating Markdown, not HTML
             trim_blocks=True,
             lstrip_blocks=True,
         )
