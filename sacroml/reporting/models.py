@@ -1,3 +1,5 @@
+"""Data models used by SACRO-ML reporting."""
+
 from __future__ import annotations
 
 from collections.abc import Sequence
@@ -555,7 +557,7 @@ class ReportExperiment:
 
         self.compute_aggregations()
 
-        self.visualisations: list[Visualisation] = []
+        self.visualisations: list = []
 
     def instance_results(self, result_key: str) -> list:
         """

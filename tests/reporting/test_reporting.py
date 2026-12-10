@@ -1,6 +1,6 @@
 """Test Reporting model objects."""
 
-import datetime
+import datetime as dt
 import json
 import os
 import re
@@ -26,16 +26,22 @@ from sacroml.reporting.visualisations import ROCPlot
 
 @pytest.fixture(name="dummy_report_setup")
 def fixture_dummy_report_setup():
+    """Create a Report object without calling any methods in the __init__
+    so they can be tested individually.
+    """
+
     def __init__(self):
         pass
 
     with patch.object(Report, "__init__", __init__):
-        dummy = Report()
-    return dummy
+        return Report()
 
 
 class TestReporting:
+    """Tests for Reporting class."""
+
     def test_process_parameter(self, dummy_report_setup):
+        """Test parameter processing."""
         report = dummy_report_setup
         parameter = report.process_parameter(
             "n_reps",
@@ -55,12 +61,14 @@ class TestReporting:
         )
 
     def test_process_attack_category(self, dummy_report_setup):
+        """Test processing an example attack category."""
         report = dummy_report_setup
         attack_category = report.process_attack_category(
             "structural",
             {
                 "label": "Structural attacks",
-                "description": "Attacks exploiting deterministic or structural properties of the target model.",
+                "description": "Attacks exploiting deterministic or structural"
+                " properties of the target model.",
                 "order": 10,
             },
         )
@@ -74,18 +82,19 @@ class TestReporting:
         assert attack_category.order == 10
 
     def test_process_attack_type(self, dummy_report_setup):
+        """Test processing an example attack type."""
         report = dummy_report_setup
 
-        report.process_parameter = Mock(side_effect=lambda k, v: f"param:{k}")
+        report.process_parameter = Mock(side_effect=lambda k, _: f"param:{k}")
 
         report.resolve_metric = Mock(side_effect=lambda x: f"metric:{x}")
 
         report.categories = {"structural": "structural category"}
 
         attack_type = report.process_attack_type(
-            "WorstCase attack",
+            "ClassifierAttack attack",
             {
-                "label": "Worst‑Case Membership Inference Attack",
+                "label": "Classifier Membership Inference Attack",
                 "description": "Assumes the attacker has maximal auxiliary knowledge.",
                 "attack_category": "structural",
                 "key_metrics": ["AUC", "TPR"],
@@ -102,8 +111,8 @@ class TestReporting:
             },
         )
 
-        assert attack_type.name == "WorstCase attack"
-        assert attack_type.label == "Worst‑Case Membership Inference Attack"
+        assert attack_type.name == "ClassifierAttack attack"
+        assert attack_type.label == "Classifier Membership Inference Attack"
         assert attack_type.description == (
             "Assumes the attacker has maximal auxiliary knowledge."
         )
@@ -139,6 +148,7 @@ class TestReporting:
         report.resolve_metric.assert_any_call("TPR")
 
     def test_process_parameter_instance(self, dummy_report_setup):
+        """Test processing an example parameter instance."""
         report = dummy_report_setup
         mock_parameter = Mock(name="parameter")
         report.parameters = {"n_shadow_models": mock_parameter}
@@ -147,6 +157,7 @@ class TestReporting:
         assert parameter_instance.value == 100
 
     def test_process_result(self, dummy_report_setup):
+        """Test processing an example result."""
         report = dummy_report_setup
         mock_metric = Mock(name="metric")
         report.metrics = {"TPR": mock_metric}
@@ -155,6 +166,7 @@ class TestReporting:
         assert result.value == 0.73869347
 
     def test_process_instance(self, dummy_report_setup):
+        """Test processing an example instance."""
         report = dummy_report_setup
         instance_example_data = {
             "TPR": 0.73869347,
@@ -171,7 +183,7 @@ class TestReporting:
                 1.0,
             ],
         }
-        report.process_result = Mock(side_effect=lambda k, v: f"result:{k}")
+        report.process_result = Mock(side_effect=lambda k, _: f"result:{k}")
         instance = report.process_instance("instance_0", instance_example_data)
         assert instance.id == "instance_0"
         assert instance.number == 0
@@ -201,6 +213,7 @@ class TestReporting:
         )
 
     def test_process_experiment(self, dummy_report_setup):
+        """Test processing an example experiment."""
         report = dummy_report_setup
 
         example_experiment = {
@@ -230,10 +243,10 @@ class TestReporting:
             },
         }
         report.process_parameter_instance = Mock(
-            side_effect=lambda k, v: f"paraminstance:{k}"
+            side_effect=lambda k, _: f"paraminstance:{k}"
         )
-        report.process_instance = Mock(side_effect=lambda k, v: f"instance:{k}")
-        report.process_result = Mock(side_effect=lambda k, v: f"result:{k}")
+        report.process_instance = Mock(side_effect=lambda k, _: f"instance:{k}")
+        report.process_result = Mock(side_effect=lambda k, _: f"result:{k}")
 
         mock_attack_type = Mock()
         mock_attack_type.key_metrics = {}
@@ -288,6 +301,7 @@ class TestReporting:
         )
 
     def test_resolve_metric_found_in_metrics(self, dummy_report_setup):
+        """Test resolving a metric where the metric exists."""
         report = dummy_report_setup
         metric = Mock()
         report.metrics = {"AUC": metric}
@@ -295,6 +309,9 @@ class TestReporting:
         assert result is metric
 
     def test_resolve_metric_pattern(self, dummy_report_setup):
+        """Test resolving a metric where the metric is not
+        explicitly listed but the name matches one of the regex patterns.
+        """
         report = dummy_report_setup
         example_pattern = {
             "pattern": "^(FMAX|FMIN|FDIF|PDIF)[0-9]+$",
@@ -331,6 +348,9 @@ class TestReporting:
         assert result.allowed_aggregations == ["mean", "min", "max"]
 
     def test_resolve_metric_not_found(self, dummy_report_setup):
+        """Test resolve metric where the provided key does not match either
+        an explicit metric or a pattern.
+        """
         report = dummy_report_setup
 
         report.metrics = {}
@@ -340,6 +360,7 @@ class TestReporting:
             report.resolve_metric("BOB")
 
     def test_process_metric(self, dummy_report_setup):
+        """Test processing an exa,ple metric."""
         report = dummy_report_setup
 
         result = report.process_metric(
@@ -366,6 +387,7 @@ class TestReporting:
         assert result.notes is None
 
     def test_load_report_json(self, dummy_report_setup, tmp_path):
+        """Test the load json function by saving an example and re-loading it."""
         report = dummy_report_setup
 
         expected = {
@@ -389,6 +411,7 @@ class TestReporting:
         assert result == expected
 
     def test_load_report_yaml(self, dummy_report_setup, tmp_path):
+        """Test load_report_yaml function by first creating and then loading it."""
         report = dummy_report_setup
 
         expected = {"author": "Hannah Gordon", "description": "Test configuration"}
@@ -403,6 +426,9 @@ class TestReporting:
         assert result == expected
 
     def test_report_init(self):
+        """Test initialisation of the report class calls expected methods
+        and generates a reasonable timestamp.
+        """
         with (
             patch.object(
                 Report, "load_report_json", return_value={"test_json": "json_data"}
@@ -417,9 +443,9 @@ class TestReporting:
                 Report, "consume_config", return_value={}
             ) as mock_consume_config,
         ):
-            before = datetime.datetime.now()
+            before = dt.datetime.now()
             report = Report("example.json", "example.yaml")
-            after = datetime.datetime.now()
+            after = dt.datetime.now()
 
             mock_load_report_json.assert_called_once_with("example.json")
             mock_load_report_yaml.assert_called_once_with("example.yaml")
@@ -433,6 +459,7 @@ class TestReporting:
             assert before <= report.timestamp <= after
 
     def test_consume_report_json(self, dummy_report_setup):
+        """Test consume_report_json on a simplified example report_dict."""
         report = dummy_report_setup
         report.report_dict = {
             "report_schema_version": "1.0",
@@ -476,11 +503,11 @@ class TestReporting:
             },
         }
 
-        report.process_metric = Mock(side_effect=lambda k, v: f"metric:{k}")
-        report.process_parameter = Mock(side_effect=lambda k, v: f"parameter:{k}")
-        report.process_attack_category = Mock(side_effect=lambda k, v: f"category:{k}")
-        report.process_attack_type = Mock(side_effect=lambda k, v: f"attack:{k}")
-        report.process_experiment = Mock(side_effect=lambda k, v: f"experiment:{k}")
+        report.process_metric = Mock(side_effect=lambda k, _: f"metric:{k}")
+        report.process_parameter = Mock(side_effect=lambda k, _: f"parameter:{k}")
+        report.process_attack_category = Mock(side_effect=lambda k, _: f"category:{k}")
+        report.process_attack_type = Mock(side_effect=lambda k, _: f"attack:{k}")
+        report.process_experiment = Mock(side_effect=lambda k, _: f"experiment:{k}")
         report.consume_report_json()
         assert report.report_schema_version == "1.0"
         assert report.metrics == {"AUC": "metric:AUC"}
@@ -500,6 +527,7 @@ class TestReporting:
         )
 
     def test_consume_config(self, dummy_report_setup):
+        """Test consume_config."""
         report = dummy_report_setup
         report.report_config = {
             "author": "Hannah Gordon",
@@ -514,6 +542,7 @@ class TestReporting:
         assert report.recommendations == "Test configuration recommendation"
 
     def test_render_visualisations(self, dummy_report_setup):
+        """Test render_visualisations."""
         report = dummy_report_setup
         figures_dir = os.path.join("output", "figures")
         experiment = SimpleNamespace()
@@ -534,11 +563,13 @@ class TestReporting:
             assert experiment.visualisations == [roc_vis]
 
     def test_create_jinja_env(self, dummy_report_setup):
+        """Test that create_jinja_env successfully finds templates."""
         report = dummy_report_setup
         env = report.create_jinja_env()
         assert len(env.list_templates()) > 0
 
     def test_render_report(self, dummy_report_setup):
+        """Test report rendering."""
         report = dummy_report_setup
         mock_template = Mock()
         mock_template.render.return_value = "<html>report</html>"
@@ -566,7 +597,10 @@ class TestReporting:
 
 
 class TestModels:
+    """Test reporting models."""
+
     def test_report_metric(self):
+        """Test creating a ReportMetric object."""
         test_metric = ReportMetric(
             name="TPR",
             label="True Positive Rate",
@@ -585,39 +619,43 @@ class TestModels:
         )
 
     def test_report_result_scalar(self):
+        """Test creating a report result with a scalar value."""
         mock_metric = Mock(name="metric", spec=ReportMetric)
-        mock_metric.__repr__ = lambda x: "TPR"
+        mock_metric.__repr__ = lambda _: "TPR"
         test_result = ReportResult(mock_metric, 0.975)
-        assert test_result.is_aggregate() == False
-        assert test_result.is_scalar() == True
-        assert test_result.is_sequence() == False
+        assert not test_result.is_aggregate()
+        assert test_result.is_scalar()
+        assert not test_result.is_sequence()
         assert test_result.__repr__() == "ReportResult(metric='TPR', value='0.975')"
 
     def test_report_result_aggregate(self):
+        """Test creating a report result with an aggregate value."""
         mock_metric = Mock(name="metric", spec=ReportMetric)
-        mock_metric.__repr__ = lambda x: "TPR"
+        mock_metric.__repr__ = lambda _: "TPR"
         test_result = ReportResult(mock_metric, {"mean": 0.975})
-        assert test_result.is_aggregate() == True
-        assert test_result.is_scalar() == False
-        assert test_result.is_sequence() == False
+        assert test_result.is_aggregate()
+        assert not test_result.is_scalar()
+        assert not test_result.is_sequence()
         assert (
             test_result.__repr__()
             == "ReportResult(metric='TPR', value='{'mean': 0.975}')"
         )
 
     def test_report_result_sequence(self):
+        """Test creating a report result with a sequence of values."""
         mock_metric = Mock(name="metric", spec=ReportMetric)
-        mock_metric.__repr__ = lambda x: "TPR"
+        mock_metric.__repr__ = lambda _: "TPR"
         test_result = ReportResult(mock_metric, [0, 0.1, 0.2])
-        assert test_result.is_aggregate() == False
-        assert test_result.is_scalar() == False
-        assert test_result.is_sequence() == True
+        assert not test_result.is_aggregate()
+        assert not test_result.is_scalar()
+        assert test_result.is_sequence()
         assert (
             test_result.__repr__()
             == "ReportResult(metric='TPR', value='[0, 0.1, 0.2]')"
         )
 
     def test_report_parameter(self):
+        """Test creating a ReportParameter object."""
         test_parameter = ReportParameter(
             "n_dummy_reps",
             "Number of dummy repetitions",
@@ -632,8 +670,9 @@ class TestModels:
         )
 
     def test_report_parameter_instance(self):
+        """Test creating a ReportParameterInstance object."""
         mock_param = Mock(name="parameter", spec=ReportParameter)
-        mock_param.__repr__ = lambda x: "n_dummy_reps"
+        mock_param.__repr__ = lambda _: "n_dummy_reps"
         test_param_instance = ReportParameterInstance(mock_param, 1)
         assert (
             test_param_instance.__repr__()
@@ -641,8 +680,9 @@ class TestModels:
         )
 
     def test_report_instance(self):
+        """Test creating a ReportInstance object."""
         mock_result = Mock(name="result", spec=ReportResult)
-        mock_result.__repr__ = lambda x: "0.975"
+        mock_result.__repr__ = lambda _: "0.975"
         test_instance = ReportInstance(
             id="instance_7", number=7, results={"TPR": mock_result}
         )
@@ -652,6 +692,7 @@ class TestModels:
         )
 
     def test_report_attack_category(self):
+        """Test creating a ReportAttackCategory object."""
         test_category = ReportAttackCategory(
             name="structural",
             label="Structural Attack",
@@ -664,15 +705,16 @@ class TestModels:
         )
 
     def test_report_attack_type(self):
+        """Test creating a ReportAttackType object."""
         mock_cat = Mock(spec=ReportAttackCategory)
-        mock_cat.__repr__ = lambda x: "Probablistic"
+        mock_cat.__repr__ = lambda _: "Probabilistic"
         mock_param = Mock(spec=ReportParameter)
-        mock_param.__repr__ = lambda x: "n_dummy_reps"
+        mock_param.__repr__ = lambda _: "n_dummy_reps"
         mock_metric = Mock(spec=ReportMetric)
-        mock_metric.__repr__ = lambda x: "TPR"
+        mock_metric.__repr__ = lambda _: "TPR"
         test_attack_type = ReportAttackType(
-            name="WorstCase attack",
-            label="Worst Case Membership Inference Attack",
+            name="ClassifierAttack attack",
+            label="Classifier Membership Inference Attack",
             description="Assumes the attacker has maximal auxiliary knowledge.",
             category=mock_cat,
             parameters={"n_reps": mock_param},
@@ -681,30 +723,31 @@ class TestModels:
 
         assert (
             test_attack_type.__str__()
-            == "ReportAttackType: Worst Case Membership Inference Attack"
+            == "ReportAttackType: Classifier Membership Inference Attack"
         )
         assert (
             test_attack_type.__repr__()
-            == "ReportAttackType(name='WorstCase attack', label='Worst Case Membership Inference Attack', description='Assumes the attacker has maximal auxiliary knowledge.', category='Probablistic', parameters=['n_reps'], key_metrics=['TPR'])"
+            == "ReportAttackType(name='ClassifierAttack attack', label='Classifier Membership Inference Attack', description='Assumes the attacker has maximal auxiliary knowledge.', category='Probabilistic', parameters=['n_reps'], key_metrics=['TPR'])"
         )
 
     def test_report_experiment(self):
+        """Test creating a ReportExperiment object."""
         mock_attack_type = Mock(spec=ReportAttackType)
-        mock_attack_type.__repr__ = lambda x: "WorstCase attack"
+        mock_attack_type.__repr__ = lambda _: "ClassifierAttack attack"
         mock_key_metric = Mock()
         mock_key_metric.allowed_aggregations = ["mean", "var", "min", "max"]
         mock_attack_type.key_metrics = {"TPR": mock_key_metric}
         mock_param = Mock(spec=ReportParameterInstance)
-        mock_param.__repr__ = lambda x: "10"
+        mock_param.__repr__ = lambda _: "10"
         mock_instance = Mock(spec=ReportInstance)
-        mock_instance.__repr__ = lambda x: "instance 0"
+        mock_instance.__repr__ = lambda _: "instance 0"
         mock_result = Mock()
         mock_result.value = 0.975
         mock_instance.results = {"TPR": mock_result}
         mock_metric = Mock(spec=ReportResult)
-        mock_metric.__repr__ = lambda x: "n_sig_auc_p_vals"
+        mock_metric.__repr__ = lambda _: "n_sig_auc_p_vals"
         test_experiment = ReportExperiment(
-            id="WorstCase attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9",
+            id="ClassifierAttack attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9",
             log_time="06/01/2026 17:04:06",
             attack_type=mock_attack_type,
             description=None,
@@ -724,6 +767,7 @@ class TestModels:
         assert test_experiment.instance_metric_keys() == ["TPR"]
 
     def test_report_experiment_sequence_results(self):
+        """Test creating a ReportExperiment object that contains sequence results."""
         mock_attack_type = Mock(spec=ReportAttackType)
         mock_attack_type.key_metrics = {}
 
@@ -746,17 +790,18 @@ class TestModels:
         assert exp.instance_results("fpr") == [[0.0, 0.5, 1.0]]
 
     def test_report_experiment_no_instances(self):
+        """Test creating a ReportExperiment object when there are no instances."""
         mock_attack_type = Mock(spec=ReportAttackType)
-        mock_attack_type.__repr__ = lambda x: "WorstCase attack"
+        mock_attack_type.__repr__ = lambda _: "ClassifierAttack attack"
         mock_key_metric = Mock()
         mock_key_metric.allowed_aggregations = ["mean", "var", "min", "max"]
         mock_attack_type.key_metrics = {"TPR": mock_key_metric}
         mock_param = Mock(spec=ReportParameterInstance)
-        mock_param.__repr__ = lambda x: "10"
+        mock_param.__repr__ = lambda _: "10"
         mock_metric = Mock(spec=ReportResult)
-        mock_metric.__repr__ = lambda x: "n_sig_auc_p_vals"
+        mock_metric.__repr__ = lambda _: "n_sig_auc_p_vals"
         test_experiment = ReportExperiment(
-            id="WorstCase attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9",
+            id="ClassifierAttack attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9",
             log_time="06/01/2026 17:04:06",
             attack_type=mock_attack_type,
             description=None,
@@ -773,8 +818,9 @@ class TestModels:
 
 @pytest.fixture(name="dummy_roc_setup")
 def fixture_dummy_roc_setup():
+    """Create a simplified ROCPlot object with a minimal experiment for testing."""
     mock_exp = Mock(spec=ReportExperiment)
-    mock_exp.id = "WorstCase attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9"
+    mock_exp.id = "ClassifierAttack attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9"
     mock_exp.instance_metric_keys.return_value = ["tpr", "fpr"]
     mock_exp.instance_results.side_effect = lambda key: {
         "fpr": [
@@ -791,7 +837,10 @@ def fixture_dummy_roc_setup():
 
 
 class TestROC:
+    """Class for testing the ROC visualisation."""
+
     def test_init(self, dummy_roc_setup):
+        """Test ROC setup."""
         test_roc = dummy_roc_setup
         assert test_roc.visualisation_tag == "roc"
         assert test_roc.title == "Log ROC"
@@ -803,24 +852,31 @@ class TestROC:
         )
         assert (
             test_roc.plot_name()
-            == "roc_WorstCase_attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9.png"
+            == "roc_ClassifierAttack_attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9.png"
         )
-        assert (
-            test_roc.plot_path()
-            == r"figures\roc_WorstCase_attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9.png"
+        assert test_roc.plot_path() == os.path.join(
+            "figures",
+            test_roc.plot_name(),
         )
 
     def test_visualisation_applies_to_experiment(self, dummy_roc_setup):
+        """Test that visualisation_applies_to_experiment() returns True when
+        the instance metrics contain 'tpr' and 'fpr'.
+        """
         test_roc = dummy_roc_setup
         assert test_roc.visualisation_applies_to_experiment() is True
 
     def test_visualisation_does_not_apply_without_required_metrics(self):
+        """Test that visualisation_applies_to_experiment() returns False when
+        the instance metrics do not contain both 'tpr' and 'fpr'.
+        """
         mock_exp = Mock(spec=ReportExperiment)
         mock_exp.instance_metric_keys.return_value = ["fpr"]
         roc = ROCPlot(mock_exp)
         assert roc.visualisation_applies_to_experiment() is False
 
     def test_plot(self, dummy_roc_setup, tmp_path):
+        """Test that the plot method creates a file."""
         test_roc = dummy_roc_setup
         result = test_roc.plot(tmp_path)
 

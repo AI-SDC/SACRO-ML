@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import datetime
+import datetime as dt
 import json
 import os
 import re
@@ -54,7 +54,7 @@ class Report:
 
         self.report_md: str | None = None
         self.report_output_folder_name: str | None = None
-        self.timestamp: datetime.datetime = datetime.datetime.now()
+        self.timestamp: dt.datetime = dt.datetime.now()
 
         self.consume_report_json()
         self.consume_config()
@@ -78,6 +78,7 @@ class Report:
     # ---------------------------------------------------------------------
 
     def process_parameter(self, id: str, data: dict[str, Any]) -> ReportParameter:
+        """Create a report parameter from catalog data."""
         return ReportParameter(
             name=id,
             label=data["label"],
@@ -89,6 +90,7 @@ class Report:
         id: str,
         data: dict[str, Any],
     ) -> ReportAttackCategory:
+        """Create an attack category from catalog data."""
         return ReportAttackCategory(
             name=id,
             label=data["label"],
@@ -101,6 +103,7 @@ class Report:
         id: str,
         data: dict[str, Any],
     ) -> ReportAttackType:
+        """Create an attack type from catalog data."""
         return ReportAttackType(
             name=id,
             label=data["label"],
@@ -118,12 +121,14 @@ class Report:
         id: str,
         data: Any,
     ) -> ReportParameterInstance:
+        """Create a report parameter instance from attack logs."""
         return ReportParameterInstance(
             parameter=self.parameters.get(id),
             value=data,
         )
 
     def process_result(self, id: str, data: Any) -> ReportResult:
+        """Create a report result from attack logs."""
         return ReportResult(
             metric=self.resolve_metric(id),
             value=data,
@@ -134,7 +139,7 @@ class Report:
         id: str,
         data: dict[str, Any],
     ) -> ReportInstance:
-
+        """Create a report instance from attack logs."""
         results = {}
 
         for k, v in data.items():
@@ -154,6 +159,7 @@ class Report:
         id: str,
         data: dict[str, Any],
     ) -> ReportExperiment:
+        """Create a report experiment from attack logs."""
         return ReportExperiment(
             id=id,
             log_time=data["log_time"],
@@ -200,6 +206,7 @@ class Report:
         raise KeyError(f"Metric '{id}' not found")
 
     def process_metric(self, id: str, data: dict[str, Any]) -> ReportMetric:
+        """Create a report metric from catalog."""
         return ReportMetric(
             name=id,
             label=data["label"],
