@@ -861,7 +861,9 @@ class TestROC:
     def test_init(self, dummy_roc_setup):
         """Test ROC setup."""
         test_roc = dummy_roc_setup
-        expected_name = "roc_ClassifierAttack_attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9.png"
+        expected_name = (
+            "roc_ClassifierAttack_attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9.png"
+        )
         assert test_roc.visualisation_tag == "roc"
         assert test_roc.title == "Log ROC"
         assert test_roc.caption == (
