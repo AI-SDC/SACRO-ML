@@ -1323,7 +1323,7 @@
                     }
                 }
             },
-            "Classifier attack": {
+            "Classifier Attack": {
                 "label": "Classifier Membership Inference Attack",
                 "description": "Assumes the attacker has maximal auxiliary knowledge.",
                 "attack_category": "probabilistic",
