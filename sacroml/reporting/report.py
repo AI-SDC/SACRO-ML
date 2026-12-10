@@ -198,7 +198,7 @@ class Report:
                     units=pm.get("units"),
                     higher_is_better=pm.get("higher_is_better"),
                     category=pm.get("category"),
-                    typical_range=None,
+                    typical_range=pm.get("typical_range"),
                     notes=pm.get("notes"),
                     allowed_aggregations=pm["allowed_aggregations"],
                 )

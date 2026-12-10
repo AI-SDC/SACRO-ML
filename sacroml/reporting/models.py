@@ -48,7 +48,7 @@ class ReportMetric:
         units: str | None,
         higher_is_better: bool,
         category: str | None,
-        typical_range: str | None,
+        typical_range: str|list[float] | None,
         notes: str | None,
         allowed_aggregations: Sequence[str],
     ) -> None:
@@ -75,7 +75,7 @@ class ReportMetric:
         category : str or None
             Optional category grouping for the metric (e.g. "performance", "privacy").
 
-        typical_range : str or None
+        typical_range : str or list[float] or None
             Expected or typical range of values for the metric.
 
         notes : str or None
@@ -91,7 +91,7 @@ class ReportMetric:
         self.units: str | None = units
         self.higher_is_better: bool = higher_is_better
         self.category: str | None = category
-        self.typical_range: str | None = typical_range
+        self.typical_range: str|list[float] | None = typical_range
         self.notes: str | None = notes
         self.allowed_aggregations: list[str] = list(allowed_aggregations)
 

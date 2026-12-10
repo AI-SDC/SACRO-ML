@@ -344,6 +344,26 @@ class TestReporting:
         )
         assert result.allowed_aggregations == ["mean", "min", "max"]
 
+    def test_resolve_metric_pattern_preserves_typical_range(self, dummy_report_setup):
+        """Pattern metric definitions retain their specified range."""
+        report = dummy_report_setup
+        report.metrics = {}
+        report.pattern_metrics = [
+            {
+                "regex": re.compile(r"^TPR @ 1% FPR$"),
+                "definition": {
+                    "label_template": "TPR at 1% FPR",
+                    "description": "True positive rate at 1% false positive rate.",
+                    "typical_range": [0, 1],
+                    "allowed_aggregations": ["mean"],
+                },
+            }
+        ]
+
+        result = report.resolve_metric("TPR @ 1% FPR")
+
+        assert result.typical_range == [0, 1]
+
     def test_resolve_metric_not_found(self, dummy_report_setup):
         """Test resolve metric where the provided key does not match."""
         report = dummy_report_setup
