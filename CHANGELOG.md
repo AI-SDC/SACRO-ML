@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Version 2.1.0 (Dec 11, 2026)
 
 Changes:
 *   Feat: Add `model_task` (classifier or regressor, etc.) to `Target` and infer it for scikit-learn models ([#488](https://github.com/AI-SDC/SACRO-ML/pull/488))
