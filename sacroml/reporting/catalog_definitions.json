@@ -83,7 +83,7 @@
             },
             "FPR": {
                 "label": "False Positive Rate",
-                "description": "Fraction of true non-members incorrectly identified as members.",
+                "description": "Fraction of  non-members incorrectly identified as members.",
                 "units": null,
                 "higher_is_better": false,
                 "category": "performance",
