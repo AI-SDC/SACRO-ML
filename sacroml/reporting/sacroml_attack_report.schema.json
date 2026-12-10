@@ -158,6 +158,9 @@
                                 "target_train_params": {
                                     "type": "object",
                                     "additionalProperties": true
+                                },
+                                "target_task": {
+                                    "type": "string"
                                 }
                             },
                             "required": [
