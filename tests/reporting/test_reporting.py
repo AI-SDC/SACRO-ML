@@ -4,6 +4,7 @@ import datetime as dt
 import json
 import os
 import re
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, call, patch
 
@@ -842,6 +843,7 @@ class TestROC:
     def test_init(self, dummy_roc_setup):
         """Test ROC setup."""
         test_roc = dummy_roc_setup
+        expected_name = "roc_WorstCase_attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9.png"
         assert test_roc.visualisation_tag == "roc"
         assert test_roc.title == "Log ROC"
         assert test_roc.caption == (
@@ -850,14 +852,8 @@ class TestROC:
             "positive rate is low. Curves consistently above the y = x line indicate "
             "potential disclosure risk."
         )
-        assert (
-            test_roc.plot_name()
-            == "roc_ClassifierAttack_attack_b9cc1d32-aecb-4c75-a0e7-cb0f131587a9.png"
-        )
-        assert test_roc.plot_path() == os.path.join(
-            "figures",
-            test_roc.plot_name(),
-        )
+        assert test_roc.plot_name() == expected_name
+        assert Path(test_roc.plot_path()) == Path("figures") / expected_name
 
     def test_visualisation_applies_to_experiment(self, dummy_roc_setup):
         """Test that visualisation_applies_to_experiment() returns True when
