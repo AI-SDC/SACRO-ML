@@ -1,10 +1,10 @@
 {
-    "WorstCase attack_de2c5fc0-fb0c-4925-ac4d-26662fe7f786": {
+    "Classifier attack_de2c5fc0-fb0c-4925-ac4d-26662fe7f786": {
         "log_id": "de2c5fc0-fb0c-4925-ac4d-26662fe7f786",
         "log_time": "05/11/2025 16:54:34",
         "metadata": {
             "sacroml_version": "1.4.0",
-            "attack_name": "WorstCase attack",
+            "attack_name": "Classifier attack",
             "attack_params": {
                 "output_dir": "training_artefacts",
                 "write_report": true,

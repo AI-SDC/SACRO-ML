@@ -572,222 +572,6 @@
                 "allowed_aggregations": [],
                 "notes": "Nested structure; each sub-attack's metrics should be read individually."
             },
-            "TNR @ 0.0001% FNR": {
-                "label": "TNR at 0.0001% FNR",
-                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 0.0001% of members to be misclassified as non-members.",
-                "units": "proportion",
-                "higher_is_better": false,
-                "category": "mia_performance",
-                "typical_range": [
-                    0,
-                    1
-                ],
-                "allowed_aggregations": [
-                    "mean",
-                    "median",
-                    "min",
-                    "max"
-                ],
-                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
-            },
-            "TNR @ 0.001% FNR": {
-                "label": "TNR at 0.001% FNR",
-                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 0.001% of members to be misclassified as non-members.",
-                "units": "proportion",
-                "higher_is_better": false,
-                "category": "mia_performance",
-                "typical_range": [
-                    0,
-                    1
-                ],
-                "allowed_aggregations": [
-                    "mean",
-                    "median",
-                    "min",
-                    "max"
-                ],
-                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
-            },
-            "TNR @ 0.01% FNR": {
-                "label": "TNR at 0.01% FNR",
-                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 0.01% of members to be misclassified as non-members.",
-                "units": "proportion",
-                "higher_is_better": false,
-                "category": "mia_performance",
-                "typical_range": [
-                    0,
-                    1
-                ],
-                "allowed_aggregations": [
-                    "mean",
-                    "median",
-                    "min",
-                    "max"
-                ],
-                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
-            },
-            "TNR @ 0.1% FNR": {
-                "label": "TNR at 0.1% FNR",
-                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 0.1% of members to be misclassified as non-members.",
-                "units": "proportion",
-                "higher_is_better": false,
-                "category": "mia_performance",
-                "typical_range": [
-                    0,
-                    1
-                ],
-                "allowed_aggregations": [
-                    "mean",
-                    "median",
-                    "min",
-                    "max"
-                ],
-                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
-            },
-            "TNR @ 1% FNR": {
-                "label": "TNR at 1% FNR",
-                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 1% of members to be misclassified as non-members.",
-                "units": "proportion",
-                "higher_is_better": false,
-                "category": "mia_performance",
-                "typical_range": [
-                    0,
-                    1
-                ],
-                "allowed_aggregations": [
-                    "mean",
-                    "median",
-                    "min",
-                    "max"
-                ],
-                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
-            },
-            "TNR @ 5% FNR": {
-                "label": "TNR at 5% FNR",
-                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 5% of members to be misclassified as non-members.",
-                "units": "proportion",
-                "higher_is_better": false,
-                "category": "mia_performance",
-                "typical_range": [
-                    0,
-                    1
-                ],
-                "allowed_aggregations": [
-                    "mean",
-                    "median",
-                    "min",
-                    "max"
-                ],
-                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
-            },
-            "TPR @ 0.0001% FPR": {
-                "label": "TPR at 0.0001% FPR",
-                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 0.0001% of non-members to be misclassified as members.",
-                "units": "proportion",
-                "higher_is_better": false,
-                "category": "mia_performance",
-                "typical_range": [
-                    0,
-                    1
-                ],
-                "allowed_aggregations": [
-                    "mean",
-                    "median",
-                    "min",
-                    "max"
-                ],
-                "notes": "Higher values mean a more successful attack and therefore greater privacy risk. Very low FPR levels need large numbers of non-members to estimate reliably."
-            },
-            "TPR @ 0.001% FPR": {
-                "label": "TPR at 0.001% FPR",
-                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 0.001% of non-members to be misclassified as members.",
-                "units": "proportion",
-                "higher_is_better": false,
-                "category": "mia_performance",
-                "typical_range": [
-                    0,
-                    1
-                ],
-                "allowed_aggregations": [
-                    "mean",
-                    "median",
-                    "min",
-                    "max"
-                ],
-                "notes": "Higher values mean a more successful attack and therefore greater privacy risk. Very low FPR levels need large numbers of non-members to estimate reliably."
-            },
-            "TPR @ 0.01% FPR": {
-                "label": "TPR at 0.01% FPR",
-                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 0.01% of non-members to be misclassified as members.",
-                "units": "proportion",
-                "higher_is_better": false,
-                "category": "mia_performance",
-                "typical_range": [
-                    0,
-                    1
-                ],
-                "allowed_aggregations": [
-                    "mean",
-                    "median",
-                    "min",
-                    "max"
-                ],
-                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
-            },
-            "TPR @ 0.1% FPR": {
-                "label": "TPR at 0.1% FPR",
-                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 0.1% of non-members to be misclassified as members.",
-                "units": "proportion",
-                "higher_is_better": false,
-                "category": "mia_performance",
-                "typical_range": [
-                    0,
-                    1
-                ],
-                "allowed_aggregations": [
-                    "mean",
-                    "median",
-                    "min",
-                    "max"
-                ],
-                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
-            },
-            "TPR @ 1% FPR": {
-                "label": "TPR at 1% FPR",
-                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 1% of non-members to be misclassified as members.",
-                "units": "proportion",
-                "higher_is_better": false,
-                "category": "mia_performance",
-                "typical_range": [
-                    0,
-                    1
-                ],
-                "allowed_aggregations": [
-                    "mean",
-                    "median",
-                    "min",
-                    "max"
-                ],
-                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
-            },
-            "TPR @ 5% FPR": {
-                "label": "TPR at 5% FPR",
-                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 5% of non-members to be misclassified as members.",
-                "units": "proportion",
-                "higher_is_better": false,
-                "category": "mia_performance",
-                "typical_range": [
-                    0,
-                    1
-                ],
-                "allowed_aggregations": [
-                    "mean",
-                    "median",
-                    "min",
-                    "max"
-                ],
-                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
-            },
             "alpha": {
                 "label": "Alpha (Target False Positive Rate)",
                 "description": "The target false positive rate on non-members that the QMIA attack was configured to achieve, recorded in the report for comparison with the observed rate.",
@@ -986,6 +770,234 @@
                     "var"
                 ],
                 "notes": "Metric suffix indicates the decision threshold (e.g. TPR@0.5, TPR@0.1)."
+            },
+            {
+                "pattern": "^TPR @ 0\\.0001% FPR$",
+                "label_template": "TPR at 0.0001% FPR",
+                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 0.0001% of non-members to be misclassified as members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk. Very low FPR levels need large numbers of non-members to estimate reliably."
+            },
+            {
+                "pattern": "^TPR @ 0\\.001% FPR$",
+                "label_template": "TPR at 0.001% FPR",
+                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 0.001% of non-members to be misclassified as members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk. Very low FPR levels need large numbers of non-members to estimate reliably."
+            },
+            {
+                "pattern": "^TPR @ 0\\.01% FPR$",
+                "label_template": "TPR at 0.01% FPR",
+                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 0.01% of non-members to be misclassified as members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            {
+                "pattern": "^TPR @ 0\\.1% FPR$",
+                "label_template": "TPR at 0.1% FPR",
+                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 0.1% of non-members to be misclassified as members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            {
+                "pattern": "^TPR @ 1% FPR$",
+                "label_template": "TPR at 1% FPR",
+                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 1% of non-members to be misclassified as members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            {
+                "pattern": "^TPR @ 5% FPR$",
+                "label_template": "TPR at 5% FPR",
+                "description": "The proportion of members correctly identified as members when the attack's threshold allows only 5% of non-members to be misclassified as members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            {
+                "pattern": "^TNR @ 0\\.0001% FNR$",
+                "label_template": "TNR at 0.0001% FNR",
+                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 0.0001% of members to be misclassified as non-members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            {
+                "pattern": "^TNR @ 0\\.001% FNR$",
+                "label_template": "TNR at 0.001% FNR",
+                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 0.001% of members to be misclassified as non-members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            {
+                "pattern": "^TNR @ 0\\.01% FNR$",
+                "label_template": "TNR at 0.01% FNR",
+                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 0.01% of members to be misclassified as non-members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            {
+                "pattern": "^TNR @ 0\\.1% FNR$",
+                "label_template": "TNR at 0.1% FNR",
+                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 0.1% of members to be misclassified as non-members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            {
+                "pattern": "^TNR @ 1% FNR$",
+                "label_template": "TNR at 1% FNR",
+                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 1% of members to be misclassified as non-members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
+            },
+            {
+                "pattern": "^TNR @ 5% FNR$",
+                "label_template": "TNR at 5% FNR",
+                "description": "The proportion of non-members correctly identified as non-members when the attack's threshold allows only 5% of members to be misclassified as non-members.",
+                "units": "proportion",
+                "higher_is_better": false,
+                "category": "mia_performance",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [
+                    "mean",
+                    "median",
+                    "min",
+                    "max"
+                ],
+                "notes": "Higher values mean a more successful attack and therefore greater privacy risk."
             }
         ]
     },
@@ -1269,28 +1281,71 @@
     "attack_catalog": {
         "version": "attacks_sacroml_v1",
         "attacks": {
-            "Classifier Attack": {
-                "label": null,
-                "description": null,
-                "attack_category": null,
-                "key_metrics": null
-            },
             "QMIA Attack": {
-                "label": null,
-                "description": null,
-                "attack_category": null,
-                "key_metrics": null
+                "label": "Quantile Regression Membership Inference Attack (QMIA)",
+                "description": "Fits a model that predicts the ranked error off the test set, and uses it to estimate the likelihood of membership for each record.",
+                "attack_category": "probabilistic",
+                "key_metrics": [
+                    "AUC",
+                    "TPR"
+                ],
+                "attack_params": {
+                    "alpha": {
+                        "label": "Alpha (Target False Positive Rate)",
+                        "description": "The target false positive rate for the QMIA attack."
+                    },
+                    "p_thresh": {
+                        "label": "Probability threshold",
+                        "description": "Decision threshold for membership prediction."
+                    },
+                    "max_iter": {
+                        "label": "Maximum iterations",
+                        "description": "Maximum number of boosting iterations for the quantile regressor."
+                    },
+                    "random_state": {
+                        "label": "Random state",
+                        "description": "Seed for random number generation to ensure reproducibility."
+                    }
+                }
             },
             "Threshold attack": {
-                "label": null,
-                "description": null,
-                "attack_category": null,
-                "key_metrics": null
+                "label": "Threshold Attack",
+                "description": "Uses a fixed threshold to determine membership.",
+                "attack_category": "probabilistic",
+                "key_metrics": [
+                    "AUC",
+                    "TPR"
+                ],
+                "attack_params": {
+                    "p_thresh": {
+                        "label": "Probability threshold",
+                        "description": "Decision threshold for membership prediction."
+                    }
+                }
             },
-            "WorstCase attack": {
-                "label": "Worst\u2011Case Membership Inference Attack",
+            "Classifier attack": {
+                "label": "Classifier Membership Inference Attack",
                 "description": "Assumes the attacker has maximal auxiliary knowledge.",
-                "attack_category": "structural",
+                "attack_category": "probabilistic",
+                "key_metrics": [
+                    "AUC",
+                    "TPR"
+                ],
+                "attack_params": {
+                    "n_reps": {
+                        "label": "Number of repetitions",
+                        "description": "Independent repetitions of the attack."
+                    },
+                    "p_thresh": {
+                        "label": "Probability threshold",
+                        "description": "Decision threshold for membership prediction."
+                    }
+                }
+            },
+            "Worst Case attack": {
+                "label": "Worst Case Membership Inference Attack",
+                "description": "Assumes the attacker has maximal auxiliary knowledge.",
+                "attack_category": "probabilistic",
                 "key_metrics": [
                     "AUC",
                     "TPR"
@@ -1308,7 +1363,7 @@
             },
             "ShadowModel attack": {
                 "label": "Shadow Model Attack",
-                "description": "Uses shadow models to approximate the target model\u2019s behaviour.",
+                "description": "Uses shadow models to approximate the target model's behaviour.",
                 "attack_category": "probabilistic",
                 "key_metrics": [
                     "AUC"
@@ -1325,7 +1380,7 @@
                 }
             },
             "AggregateRisk attack": {
-                "label": "Aggregate Risk Meta\u2011Attack",
+                "label": "Aggregate Risk Meta-Attack",
                 "description": "Aggregates the outputs of multiple attacks into a single risk score.",
                 "attack_category": "meta",
                 "key_metrics": [

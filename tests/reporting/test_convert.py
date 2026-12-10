@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -59,7 +60,7 @@ def test_basic_conversion_structure(basic_result: ConversionResult) -> None:
     ):
         assert catalog in report
     assert set(report["attacks"]) == {
-        "WorstCase attack_de2c5fc0-fb0c-4925-ac4d-26662fe7f786",
+        "Classifier attack_de2c5fc0-fb0c-4925-ac4d-26662fe7f786",
         "LiRA Attack_4e9b5db3-f93f-43dc-9a67-1035a68b892a",
     }
 
@@ -84,7 +85,7 @@ def test_conversion_is_idempotent(basic_result: ConversionResult) -> None:
 
 @pytest.mark.parametrize(
     "example",
-    ["report_example_lira.json", "report_example_worstcase.json"],
+    ["report_example_lira.json", "report_example_classifier.json"],
 )
 def test_real_docs_examples_validate(example: str) -> None:
     """Real example reports convert, validate, and trip the load-bearing paths.
@@ -207,6 +208,33 @@ def test_non_dict_instance_logger_becomes_empty() -> None:
 def test_basic_coverage_all_catalogued(basic_result: ConversionResult) -> None:
     """All metrics/params/attacks in the clean fixture are catalogued."""
     assert all(not missing for missing in basic_result.coverage.values())
+
+
+def test_threshold_metric_patterns_preserve_report_names() -> None:
+    """Threshold metrics remain catalogued and retain their definitions."""
+    names = [
+        f"{rate} @ {threshold}% {error}"
+        for rate, error in (("TPR", "FPR"), ("TNR", "FNR"))
+        for threshold in ("0.0001", "0.001", "0.01", "0.1", "1", "5")
+    ]
+    metrics = dict.fromkeys(names, 0.5)
+    legacy = {"LiRA Attack_x": _experiment(metadata={"global_metrics": metrics})}
+
+    result = convert_report(legacy)
+
+    assert result.is_valid, result.schema_errors
+    assert result.coverage["metrics"] == []
+    assert (
+        result.report["attacks"]["LiRA Attack_x"]["metadata"]["global_metrics"]
+        == metrics
+    )
+    patterns = result.report["metric_catalog"]["pattern_metrics"]
+    for name in names:
+        matching = [entry for entry in patterns if re.match(entry["pattern"], name)]
+        assert len(matching) == 1
+        assert matching[0]["label_template"] == name.replace(" @ ", " at ")
+        assert matching[0]["typical_range"] == [0, 1]
+    assert not any(re.match(entry["pattern"], "TPR @ 10% FPR") for entry in patterns)
 
 
 def test_uncatalogued_entries_warn() -> None:
