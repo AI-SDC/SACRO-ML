@@ -64,7 +64,7 @@
             },
             "TPR": {
                 "label": "True Positive Rate",
-                "description": "Fraction of true members correctly identified.",
+                "description": "Fraction of members correctly identified.",
                 "units": null,
                 "higher_is_better": true,
                 "category": "performance",
