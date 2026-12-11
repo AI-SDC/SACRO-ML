@@ -19,7 +19,6 @@ This module also includes shared helper methods for common plotting tasks.
 from __future__ import annotations
 
 # Standard library
-import os
 import re
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
@@ -86,7 +85,7 @@ class Visualisation(ABC):
         str
             Relative path under the figures directory.
         """
-        return os.path.join("figures", self.plot_name())
+        return f"figures/{self.plot_name()}"
 
     @abstractmethod
     def visualisation_applies_to_experiment(self) -> bool:

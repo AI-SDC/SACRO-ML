@@ -4,10 +4,10 @@ import datetime as dt
 import json
 import os
 import re
-from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, call, patch
 
+import numpy as np
 import pytest
 import yaml
 
@@ -206,6 +206,48 @@ class TestReporting:
         assert (
             call("details", "This is the first instance")
             not in report.process_result.call_args_list
+        )
+
+    def test_process_instance_loads_curve_arrays(
+        self,
+        dummy_report_setup,
+        tmp_path,
+    ):
+        """Test processing an instance that references an NPZ file."""
+        np.savez(
+            tmp_path / "arrays.npz",
+            fpr=np.array([0.0, 0.5, 1.0]),
+            tpr=np.array([0.0, 0.7, 1.0]),
+            roc_thresh=np.array([1.0, 0.5, 0.0]),
+        )
+
+        report = dummy_report_setup
+        report.report_dir = tmp_path
+        report.process_result = Mock(side_effect=lambda k, v: (k, v))
+
+        instance = report.process_instance(
+            "instance_0",
+            {
+                "TPR": 0.7,
+                "arrays_file": "arrays.npz",
+            },
+        )
+
+        assert "arrays_file" not in instance.results
+
+        assert instance.results["fpr"] == (
+            "fpr",
+            [0.0, 0.5, 1.0],
+        )
+
+        assert instance.results["tpr"] == (
+            "tpr",
+            [0.0, 0.7, 1.0],
+        )
+
+        assert instance.results["roc_thresh"] == (
+            "roc_thresh",
+            [1.0, 0.5, 0.0],
         )
 
     def test_process_experiment(self, dummy_report_setup):
@@ -893,7 +935,7 @@ class TestROC:
             "potential disclosure risk."
         )
         assert test_roc.plot_name() == expected_name
-        assert Path(test_roc.plot_path()) == Path("figures") / expected_name
+        assert test_roc.plot_path() == f"figures/{expected_name}"
 
     def test_visualisation_applies_to_experiment(self, dummy_roc_setup):
         """Test visualisation_applies_to_experiment() with metrics."""

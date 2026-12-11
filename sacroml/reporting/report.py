@@ -7,8 +7,10 @@ import json
 import os
 import re
 from importlib import resources
+from pathlib import Path
 from typing import Any
 
+import numpy as np
 import yaml
 from jinja2 import Environment, FileSystemLoader
 
@@ -24,7 +26,7 @@ from sacroml.reporting.models import (
 )
 from sacroml.reporting.visualisations import ROCPlot
 
-NON_METRIC_FIELDS = {"details"}
+NON_METRIC_FIELDS = {"details", "arrays_file"}
 
 
 class Report:
@@ -51,6 +53,8 @@ class Report:
         """
         self.report_dict: dict[str, Any] = self.load_report_json(report_json)
         self.report_config: dict[str, Any] = self.load_report_yaml(report_yaml)
+
+        self.report_dir = Path(report_json).parent
 
         self.report_md: str | None = None
         self.report_output_folder_name: str | None = None
@@ -147,6 +151,17 @@ class Report:
                 continue
 
             results[k] = self.process_result(k, v)
+
+        arrays_file = data.get("arrays_file")
+
+        if arrays_file:
+            arrays = np.load(self.report_dir / arrays_file)
+
+            for key in arrays.files:
+                results[key] = self.process_result(
+                    key,
+                    arrays[key].tolist(),
+                )
 
         return ReportInstance(
             id=id,
