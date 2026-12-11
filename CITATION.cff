@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: SACRO-ML
-version: 2.0.1
-doi:
+version: 2.1.0
+doi: 10.5281/zenodo.25099641
 date-released: 2026-12-11
 license: MIT
 repository-code: https://github.com/AI-SDC/SACRO-ML
@@ -137,3 +137,6 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.22957367
     description: This is the archived snapshot of SACRO-ML v2.0.1.
+  - type: doi
+    value: 10.5281/zenodo.25099641
+    description: This is the archived snapshot of SACRO-ML v2.1.0.
