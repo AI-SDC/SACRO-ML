@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sacroml.attacks.instance_based_attack &#8212; SACRO-ML 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=17306193" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=20623aea"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/sacroml/attacks/instance_based_attack';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">SACRO-ML 2.1.0 documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../introduction.html">
+    Welcome to SACRO-ML
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../support.html">
+    What SACRO-ML Supports
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user_guide.html">
+    User Guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../introduction.html">
+    Welcome to SACRO-ML
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../support.html">
+    What SACRO-ML Supports
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user_guide.html">
+    User Guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">sacroml.attacks.instance_based_attack</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for sacroml.attacks.instance_based_attack</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Instance-based model attack.</span>
+
+<span class="sd">Detects when instance-based models (SVM, kNN) store training data as part</span>
+<span class="sd">of their model parameters (support vectors or neighbors), confirming a</span>
+<span class="sd">concrete data leakage pathway.</span>
+
+<span class="sd">This module provides the `InstanceBasedAttack` class, which:</span>
+<span class="sd">- Checks if a model is an instance-based type (SVM or kNN)</span>
+<span class="sd">- Extracts the stored instances (support vectors or neighbors)</span>
+<span class="sd">- Compares them to the training data to confirm data leakage</span>
+<span class="sd">- Reports matching examples and available mitigations</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fpdf</span><span class="w"> </span><span class="kn">import</span> <span class="n">FPDF</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNeighborsClassifier</span><span class="p">,</span> <span class="n">KNeighborsRegressor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.svm</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVC</span><span class="p">,</span> <span class="n">SVR</span><span class="p">,</span> <span class="n">NuSVC</span><span class="p">,</span> <span class="n">NuSVR</span><span class="p">,</span> <span class="n">OneClassSVM</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sacroml.attacks</span><span class="w"> </span><span class="kn">import</span> <span class="n">report</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sacroml.attacks.attack</span><span class="w"> </span><span class="kn">import</span> <span class="n">Attack</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sacroml.attacks.target</span><span class="w"> </span><span class="kn">import</span> <span class="n">Target</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sacroml.attacks.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">unwrap_model</span>
+
+<span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="n">SVM_TYPES</span> <span class="o">=</span> <span class="p">(</span><span class="n">SVC</span><span class="p">,</span> <span class="n">NuSVC</span><span class="p">,</span> <span class="n">SVR</span><span class="p">,</span> <span class="n">NuSVR</span><span class="p">,</span> <span class="n">OneClassSVM</span><span class="p">)</span>
+<span class="n">KNN_TYPES</span> <span class="o">=</span> <span class="p">(</span><span class="n">KNeighborsClassifier</span><span class="p">,</span> <span class="n">KNeighborsRegressor</span><span class="p">)</span>
+
+<span class="n">N_EXAMPLES</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># default number of matching examples included in the report</span>
+
+<span class="n">INSTANCE_MATCH_ATOL</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-8</span>
+<span class="sd">&quot;&quot;&quot;Absolute tolerance for matching stored instances to training rows.</span>
+
+<span class="sd">Used by :func:`numpy.allclose` so that stored support vectors (or kNN</span>
+<span class="sd">neighbours) that differ from the original training row only by floating</span>
+<span class="sd">point rounding (~1e-16 per element) still count as matches.</span>
+
+<span class="sd">Kept local to this module rather than a shared constants module: see</span>
+<span class="sd">issue #454. ``StructuralAttack`` does not use a numerical tolerance</span>
+<span class="sd">because its equivalence classes come from :func:`numpy.unique` on</span>
+<span class="sd">deterministic ``predict_proba`` outputs, where identical inputs produce</span>
+<span class="sd">bit-identical outputs and exact equality is the right semantics.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="n">_INTRODUCTION</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">&quot;This report provides the results of an instance-based model data &quot;</span>
+    <span class="s2">&quot;leakage check. Some model types -- notably Support Vector Machines &quot;</span>
+    <span class="s2">&quot;(SVM) and k-Nearest Neighbours (kNN) -- store training data points &quot;</span>
+    <span class="s2">&quot;as part of their fitted model parameters. SVM models store &#39;support &quot;</span>
+    <span class="s2">&quot;vectors&#39; (a subset of training records that define the decision &quot;</span>
+    <span class="s2">&quot;boundary), while kNN models store the entire training dataset. &quot;</span>
+    <span class="s2">&quot;When such a model is released from a Trusted Research Environment &quot;</span>
+    <span class="s2">&quot;(TRE), these stored data points can be directly extracted, &quot;</span>
+    <span class="s2">&quot;constituting a concrete data leakage risk.</span><span class="se">\n</span><span class="s2"> This attack extracts &quot;</span>
+    <span class="s2">&quot;any stored instances from the model, compares them against the &quot;</span>
+    <span class="s2">&quot;original training data, and reports whether matches are found.&quot;</span>
+<span class="p">)</span>
+
+<span class="n">_GLOSSARY</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;Support Vectors&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">&quot;In SVM models, support vectors are the training data points that &quot;</span>
+        <span class="s2">&quot;lie closest to the decision boundary. These are stored verbatim &quot;</span>
+        <span class="s2">&quot;inside the fitted model and can be extracted directly.&quot;</span>
+    <span class="p">),</span>
+    <span class="s2">&quot;kNN Storage&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">&quot;k-Nearest Neighbours models store the entire training dataset &quot;</span>
+        <span class="s2">&quot;internally, as predictions are made by finding the k closest &quot;</span>
+        <span class="s2">&quot;stored points to a new input.&quot;</span>
+    <span class="p">),</span>
+    <span class="s2">&quot;DP Variant&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">&quot;A differentially private variant of a model adds calibrated &quot;</span>
+        <span class="s2">&quot;noise to break the direct link between stored model parameters &quot;</span>
+        <span class="s2">&quot;and the original training data, mitigating the leakage risk.&quot;</span>
+    <span class="p">),</span>
+    <span class="s2">&quot;Storage Fraction&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">&quot;The proportion of training data points stored inside the model. &quot;</span>
+        <span class="s2">&quot;For SVM this is typically a subset; for kNN this is 1.0 (all data).&quot;</span>
+    <span class="p">),</span>
+    <span class="s2">&quot;Match Fraction&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">&quot;The proportion of stored instances that exactly match a training &quot;</span>
+        <span class="s2">&quot;data point. A non-zero match fraction confirms data leakage.&quot;</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="InstanceBasedAttackResults">
+<a class="viewcode-back" href="../../../attacks/instance.html#sacroml.attacks.instance_based_attack.InstanceBasedAttackResults">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InstanceBasedAttackResults</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Results of an instance-based model attack.&quot;&quot;&quot;</span>
+
+    <span class="n">model_type</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">is_instance_based</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">is_dp_safe</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">n_stored_instances</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">n_training_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">storage_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">n_matched</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">n_checked</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">match_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">data_leakage_confirmed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">mitigations</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">details</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="InstanceBasedRecordLevelResults">
+<a class="viewcode-back" href="../../../attacks/instance.html#sacroml.attacks.instance_based_attack.InstanceBasedRecordLevelResults">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InstanceBasedRecordLevelResults</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Per-training-record outcomes for an instance-based attack.</span>
+
+<span class="sd">    Indexed by training record (length == n_training_samples), consistent</span>
+<span class="sd">    with StructuralAttack&#39;s individual block.  A value of 1 means that</span>
+<span class="sd">    training record is stored verbatim inside the model; 0 means it is not.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">individual_risk</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>  <span class="c1"># 1 if training record is stored in model, else 0</span></div>
+
+
+
+<div class="viewcode-block" id="InstanceBasedAttack">
+<a class="viewcode-back" href="../../../attacks/instance.html#sacroml.attacks.instance_based_attack.InstanceBasedAttack">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">InstanceBasedAttack</span><span class="p">(</span><span class="n">Attack</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Detect training data stored in instance-based model parameters.</span>
+
+<span class="sd">    Instance-based models such as SVM and kNN store training data points</span>
+<span class="sd">    (support vectors or all neighbors) inside the fitted model. This attack</span>
+<span class="sd">    extracts those stored instances, compares them to the training data, and</span>
+<span class="sd">    reports whether the model leaks training data.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="InstanceBasedAttack.__init__">
+<a class="viewcode-back" href="../../../attacks/instance.html#sacroml.attacks.instance_based_attack.InstanceBasedAttack.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;outputs&quot;</span><span class="p">,</span>
+        <span class="n">write_report</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">n_examples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">N_EXAMPLES</span><span class="p">,</span>
+        <span class="n">atol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">INSTANCE_MATCH_ATOL</span><span class="p">,</span>
+        <span class="n">report_individual</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Construct an instance-based model attack.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        output_dir : str</span>
+<span class="sd">            Name of a directory to write outputs.</span>
+<span class="sd">        write_report : bool</span>
+<span class="sd">            Whether to generate a JSON and PDF report.</span>
+<span class="sd">        n_examples : int</span>
+<span class="sd">            Maximum number of matching examples to show in the PDF report.</span>
+<span class="sd">            Does not limit how many matches are recorded; all matches are</span>
+<span class="sd">            kept in the per-record results.</span>
+<span class="sd">        atol : float</span>
+<span class="sd">            Absolute tolerance for floating-point comparison when matching</span>
+<span class="sd">            stored instances to training data.</span>
+<span class="sd">        report_individual : bool</span>
+<span class="sd">            Whether to report metrics for each individual record.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">output_dir</span><span class="o">=</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">write_report</span><span class="o">=</span><span class="n">write_report</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_examples</span> <span class="o">=</span> <span class="n">n_examples</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">atol</span> <span class="o">=</span> <span class="n">atol</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">report_individual</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">report_individual</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">:</span> <span class="n">InstanceBasedAttackResults</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">record_level_results</span><span class="p">:</span> <span class="n">InstanceBasedRecordLevelResults</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the name of the attack.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="s2">&quot;Instance-Based Model Attack&quot;</span>
+
+<div class="viewcode-block" id="InstanceBasedAttack.attackable">
+<a class="viewcode-back" href="../../../attacks/instance.html#sacroml.attacks.instance_based_attack.InstanceBasedAttack.attackable">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">attackable</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Target</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return whether a target can be assessed with this attack.</span>
+
+<span class="sd">        Requires a model and training data. Non-instance-based models are</span>
+<span class="sd">        handled gracefully (reported as not applicable).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">target</span><span class="o">.</span><span class="n">has_model</span><span class="p">():</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;target.model is missing, cannot proceed&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">target</span><span class="o">.</span><span class="n">has_data</span><span class="p">():</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;target data is missing, cannot proceed&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="kc">True</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_compare_instances</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">stored_instances</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">stored_indices</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">X_train</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">InstanceBasedRecordLevelResults</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compare stored model instances against training data.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        stored_instances : np.ndarray</span>
+<span class="sd">            Data points stored inside the model.</span>
+<span class="sd">        stored_indices : np.ndarray or None</span>
+<span class="sd">            Indices of stored instances into the original training data.</span>
+<span class="sd">        X_train : np.ndarray</span>
+<span class="sd">            The training data to compare against.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        n_matched : int</span>
+<span class="sd">            Number of stored instances that match a training record.</span>
+<span class="sd">        record_level_results : InstanceBasedRecordLevelResults</span>
+<span class="sd">            One entry per training record: 1 if that record is stored in</span>
+<span class="sd">            the model, 0 otherwise.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">individual_risk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">stored_row</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">stored_instances</span><span class="p">):</span>
+            <span class="n">match_index</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+
+            <span class="c1"># Try index-based direct comparison first</span>
+            <span class="k">if</span> <span class="n">stored_indices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">stored_indices</span><span class="p">):</span>
+                <span class="n">idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">stored_indices</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">idx</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span>
+                    <span class="n">stored_row</span><span class="p">,</span> <span class="n">X_train</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span> <span class="n">atol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">atol</span>
+                <span class="p">):</span>
+                    <span class="n">match_index</span> <span class="o">=</span> <span class="n">idx</span>
+
+            <span class="c1"># Fallback: search through training data</span>
+            <span class="k">if</span> <span class="n">match_index</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">)):</span>
+                    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">stored_row</span><span class="p">,</span> <span class="n">X_train</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">atol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">atol</span><span class="p">):</span>
+                        <span class="n">match_index</span> <span class="o">=</span> <span class="n">j</span>
+                        <span class="k">break</span>
+
+            <span class="k">if</span> <span class="n">match_index</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+                <span class="n">individual_risk</span><span class="p">[</span><span class="n">match_index</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+
+        <span class="n">n_matched</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">individual_risk</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="n">record_level_results</span> <span class="o">=</span> <span class="n">InstanceBasedRecordLevelResults</span><span class="p">(</span>
+            <span class="n">individual_risk</span><span class="o">=</span><span class="n">individual_risk</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">n_matched</span><span class="p">,</span> <span class="n">record_level_results</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_build_mitigations</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">is_svm</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">is_knn</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">is_dp_safe</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Build the list of available mitigations.&quot;&quot;&quot;</span>
+        <span class="n">mitigations</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">if</span> <span class="n">is_dp_safe</span><span class="p">:</span>
+            <span class="n">mitigations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="s2">&quot;This model uses a DP-safe variant. The stored parameters are &quot;</span>
+                <span class="s2">&quot;in a transformed/noisy space and do not directly correspond &quot;</span>
+                <span class="s2">&quot;to training data points.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">is_svm</span><span class="p">:</span>
+            <span class="n">mitigations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="s2">&quot;Use a differentially private SVM variant (e.g., DPSVC from &quot;</span>
+                <span class="s2">&quot;sacroml.safemodel) which adds noise to the separating &quot;</span>
+                <span class="s2">&quot;hyperplane in a transformed feature space, breaking the &quot;</span>
+                <span class="s2">&quot;direct link between support vectors and training data.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">is_knn</span><span class="p">:</span>
+            <span class="n">mitigations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="s2">&quot;kNN models inherently store all training data. Consider &quot;</span>
+                <span class="s2">&quot;using a model type that does not require storing training &quot;</span>
+                <span class="s2">&quot;instances (e.g., decision tree, random forest, or neural &quot;</span>
+                <span class="s2">&quot;network).&quot;</span>
+            <span class="p">)</span>
+
+        <span class="n">mitigations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="s2">&quot;By agreement with the TRE, this risk may be deemed &#39;not &quot;</span>
+            <span class="s2">&quot;relevant&#39; for this particular dataset if the data is already &quot;</span>
+            <span class="s2">&quot;public or low-sensitivity.&quot;</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">mitigations</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_attack</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Target</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run the instance-based model attack.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        target : Target</span>
+<span class="sd">            The target object containing the model and data.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict</span>
+<span class="sd">            Attack report dictionary.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">raw_model</span><span class="p">,</span> <span class="n">preprocessor</span> <span class="o">=</span> <span class="n">unwrap_model</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+        <span class="n">model_type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">raw_model</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+
+        <span class="n">is_svm</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_model</span><span class="p">,</span> <span class="n">SVM_TYPES</span><span class="p">)</span>
+        <span class="n">is_knn</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_model</span><span class="p">,</span> <span class="n">KNN_TYPES</span><span class="p">)</span>
+        <span class="n">is_instance_based</span> <span class="o">=</span> <span class="n">is_svm</span> <span class="ow">or</span> <span class="n">is_knn</span>
+
+        <span class="c1"># Lazy import to avoid circular dependency</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">sacroml.safemodel.classifiers.dp_svc</span><span class="w"> </span><span class="kn">import</span> <span class="n">DPSVC</span>  <span class="c1"># noqa: PLC0415</span>
+
+        <span class="n">is_dp_safe</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_model</span><span class="p">,</span> <span class="n">DPSVC</span><span class="p">)</span>
+
+        <span class="n">X_train</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">X_train</span>
+        <span class="c1"># If model was inside a Pipeline with preprocessing, transform</span>
+        <span class="c1"># X_train to the same space as the stored instances</span>
+        <span class="k">if</span> <span class="n">preprocessor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">X_train</span> <span class="o">=</span> <span class="n">preprocessor</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>
+        <span class="n">n_training</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">is_instance_based</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                <span class="s2">&quot;Model type </span><span class="si">%s</span><span class="s2"> is not instance-based, no data leakage risk &quot;</span>
+                <span class="s2">&quot;from stored instances.&quot;</span><span class="p">,</span>
+                <span class="n">model_type</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="n">InstanceBasedAttackResults</span><span class="p">(</span>
+                <span class="n">model_type</span><span class="o">=</span><span class="n">model_type</span><span class="p">,</span>
+                <span class="n">n_training_samples</span><span class="o">=</span><span class="n">n_training</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_report</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_write_report</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">output</span>
+
+        <span class="c1"># Extract stored instances</span>
+        <span class="n">stored_instances</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">stored_indices</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">if</span> <span class="n">is_svm</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">raw_model</span><span class="p">,</span> <span class="s2">&quot;support_vectors_&quot;</span><span class="p">):</span>
+                <span class="n">stored_instances</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">raw_model</span><span class="o">.</span><span class="n">support_vectors_</span><span class="p">)</span>
+                <span class="n">stored_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">raw_model</span><span class="o">.</span><span class="n">support_</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                    <span class="s2">&quot;SVM model </span><span class="si">%s</span><span class="s2"> does not have support_vectors_ attribute. &quot;</span>
+                    <span class="s2">&quot;It may not be fitted.&quot;</span><span class="p">,</span>
+                    <span class="n">model_type</span><span class="p">,</span>
+                <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">is_knn</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">raw_model</span><span class="p">,</span> <span class="s2">&quot;_fit_X&quot;</span><span class="p">):</span>
+                <span class="n">stored_instances</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">raw_model</span><span class="o">.</span><span class="n">_fit_X</span><span class="p">)</span>
+                <span class="n">stored_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">stored_instances</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                    <span class="s2">&quot;kNN model </span><span class="si">%s</span><span class="s2"> does not have _fit_X attribute. &quot;</span>
+                    <span class="s2">&quot;It may not be fitted.&quot;</span><span class="p">,</span>
+                    <span class="n">model_type</span><span class="p">,</span>
+                <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">stored_instances</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="n">InstanceBasedAttackResults</span><span class="p">(</span>
+                <span class="n">model_type</span><span class="o">=</span><span class="n">model_type</span><span class="p">,</span>
+                <span class="n">is_instance_based</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">is_dp_safe</span><span class="o">=</span><span class="n">is_dp_safe</span><span class="p">,</span>
+                <span class="n">n_training_samples</span><span class="o">=</span><span class="n">n_training</span><span class="p">,</span>
+                <span class="n">mitigations</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_build_mitigations</span><span class="p">(</span><span class="n">is_svm</span><span class="p">,</span> <span class="n">is_knn</span><span class="p">,</span> <span class="n">is_dp_safe</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_report</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_write_report</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">output</span>
+
+        <span class="n">n_stored</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">stored_instances</span><span class="p">)</span>
+
+        <span class="c1"># Check shape compatibility</span>
+        <span class="k">if</span> <span class="n">stored_instances</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="s2">&quot;Feature dimension mismatch: stored instances have </span><span class="si">%d</span><span class="s2"> &quot;</span>
+                <span class="s2">&quot;features, training data has </span><span class="si">%d</span><span class="s2">. Cannot compare.&quot;</span><span class="p">,</span>
+                <span class="n">stored_instances</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                <span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="n">InstanceBasedAttackResults</span><span class="p">(</span>
+                <span class="n">model_type</span><span class="o">=</span><span class="n">model_type</span><span class="p">,</span>
+                <span class="n">is_instance_based</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">is_dp_safe</span><span class="o">=</span><span class="n">is_dp_safe</span><span class="p">,</span>
+                <span class="n">n_stored_instances</span><span class="o">=</span><span class="n">n_stored</span><span class="p">,</span>
+                <span class="n">n_training_samples</span><span class="o">=</span><span class="n">n_training</span><span class="p">,</span>
+                <span class="n">storage_fraction</span><span class="o">=</span><span class="n">n_stored</span> <span class="o">/</span> <span class="n">n_training</span> <span class="k">if</span> <span class="n">n_training</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+                <span class="n">mitigations</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_build_mitigations</span><span class="p">(</span><span class="n">is_svm</span><span class="p">,</span> <span class="n">is_knn</span><span class="p">,</span> <span class="n">is_dp_safe</span><span class="p">),</span>
+                <span class="n">details</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;error&quot;</span><span class="p">:</span> <span class="s2">&quot;Feature dimension mismatch&quot;</span><span class="p">},</span>
+            <span class="p">)</span>
+            <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_report</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_write_report</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">output</span>
+
+        <span class="c1"># Compare stored instances to training data</span>
+        <span class="n">n_matched</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">record_level_results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_compare_instances</span><span class="p">(</span>
+            <span class="n">stored_instances</span><span class="p">,</span> <span class="n">stored_indices</span><span class="p">,</span> <span class="n">X_train</span>
+        <span class="p">)</span>
+
+        <span class="n">storage_fraction</span> <span class="o">=</span> <span class="n">n_stored</span> <span class="o">/</span> <span class="n">n_training</span> <span class="k">if</span> <span class="n">n_training</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="n">match_fraction</span> <span class="o">=</span> <span class="n">n_matched</span> <span class="o">/</span> <span class="n">n_stored</span> <span class="k">if</span> <span class="n">n_stored</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="n">data_leakage_confirmed</span> <span class="o">=</span> <span class="n">n_matched</span> <span class="o">&gt;</span> <span class="mi">0</span>
+
+        <span class="n">mitigations</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_mitigations</span><span class="p">(</span><span class="n">is_svm</span><span class="p">,</span> <span class="n">is_knn</span><span class="p">,</span> <span class="n">is_dp_safe</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">results</span> <span class="o">=</span> <span class="n">InstanceBasedAttackResults</span><span class="p">(</span>
+            <span class="n">model_type</span><span class="o">=</span><span class="n">model_type</span><span class="p">,</span>
+            <span class="n">is_instance_based</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">is_dp_safe</span><span class="o">=</span><span class="n">is_dp_safe</span><span class="p">,</span>
+            <span class="n">n_stored_instances</span><span class="o">=</span><span class="n">n_stored</span><span class="p">,</span>
+            <span class="n">n_training_samples</span><span class="o">=</span><span class="n">n_training</span><span class="p">,</span>
+            <span class="n">storage_fraction</span><span class="o">=</span><span class="n">storage_fraction</span><span class="p">,</span>
+            <span class="n">n_matched</span><span class="o">=</span><span class="n">n_matched</span><span class="p">,</span>
+            <span class="n">n_checked</span><span class="o">=</span><span class="n">n_stored</span><span class="p">,</span>
+            <span class="n">match_fraction</span><span class="o">=</span><span class="n">match_fraction</span><span class="p">,</span>
+            <span class="n">data_leakage_confirmed</span><span class="o">=</span><span class="n">data_leakage_confirmed</span><span class="p">,</span>
+            <span class="n">mitigations</span><span class="o">=</span><span class="n">mitigations</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_report</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_write_report</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">output</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_construct_metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Construct the metadata dictionary for reporting.&quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_construct_metadata</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;global_metrics&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">&quot;model_type&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">model_type</span><span class="p">,</span>
+                <span class="s2">&quot;is_instance_based&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">is_instance_based</span><span class="p">,</span>
+                <span class="s2">&quot;is_dp_safe&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">is_dp_safe</span><span class="p">,</span>
+                <span class="s2">&quot;n_stored_instances&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">n_stored_instances</span><span class="p">,</span>
+                <span class="s2">&quot;n_training_samples&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">n_training_samples</span><span class="p">,</span>
+                <span class="s2">&quot;storage_fraction&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">storage_fraction</span><span class="p">,</span>
+                <span class="s2">&quot;n_matched&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">n_matched</span><span class="p">,</span>
+                <span class="s2">&quot;match_fraction&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">match_fraction</span><span class="p">,</span>
+                <span class="s2">&quot;data_leakage_confirmed&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">data_leakage_confirmed</span><span class="p">,</span>
+            <span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_attack_metrics_instances</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return attack metrics for the report structure.&quot;&quot;&quot;</span>
+        <span class="n">attack_metrics_experiment</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
+            <span class="n">instance_0</span> <span class="o">=</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">report_individual</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">record_level_results</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">instance_0</span><span class="p">[</span><span class="s2">&quot;individual&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">record_level_results</span><span class="p">)</span>
+            <span class="n">attack_metrics_experiment</span><span class="p">[</span><span class="s2">&quot;attack_instance_logger&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">&quot;instance_0&quot;</span><span class="p">:</span> <span class="n">instance_0</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="k">return</span> <span class="n">attack_metrics_experiment</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_make_pdf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">output</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FPDF</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create PDF report.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        FPDF : A PDF object containing the instance-based attack report.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">metadata</span> <span class="o">=</span> <span class="n">output</span><span class="p">[</span><span class="s2">&quot;metadata&quot;</span><span class="p">]</span>
+        <span class="n">metrics</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;global_metrics&quot;</span><span class="p">]</span>
+        <span class="n">instance_data</span> <span class="o">=</span> <span class="n">output</span><span class="p">[</span><span class="s2">&quot;attack_experiment_logger&quot;</span><span class="p">][</span><span class="s2">&quot;attack_instance_logger&quot;</span><span class="p">][</span>
+            <span class="s2">&quot;instance_0&quot;</span>
+        <span class="p">]</span>
+
+        <span class="n">pdf</span> <span class="o">=</span> <span class="n">FPDF</span><span class="p">()</span>
+        <span class="n">pdf</span><span class="o">.</span><span class="n">add_page</span><span class="p">()</span>
+        <span class="n">pdf</span><span class="o">.</span><span class="n">set_xy</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+        <span class="n">report</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="s2">&quot;Instance-Based Model Attack Report&quot;</span><span class="p">)</span>
+        <span class="n">report</span><span class="o">.</span><span class="n">subtitle</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="s2">&quot;Introduction&quot;</span><span class="p">)</span>
+        <span class="n">report</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="n">_INTRODUCTION</span><span class="p">)</span>
+
+        <span class="n">report</span><span class="o">.</span><span class="n">subtitle</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="s2">&quot;Experiment Summary&quot;</span><span class="p">)</span>
+        <span class="n">report</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
+            <span class="n">pdf</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;sacroml_version&#39;</span><span class="si">:</span><span class="s2">&gt;30s</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">metadata</span><span class="p">[</span><span class="s1">&#39;sacroml_version&#39;</span><span class="p">])</span><span class="si">:</span><span class="s2">30s</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">font</span><span class="o">=</span><span class="s2">&quot;courier&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;attack_params&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">report</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">key</span><span class="si">:</span><span class="s2">&gt;30s</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="si">:</span><span class="s2">30s</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">&quot;courier&quot;</span><span class="p">)</span>
+
+        <span class="n">report</span><span class="o">.</span><span class="n">subtitle</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="s2">&quot;Risk Summary&quot;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="s2">&quot;model_type&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;is_instance_based&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;is_dp_safe&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;data_leakage_confirmed&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;n_stored_instances&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;n_training_samples&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;storage_fraction&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;n_matched&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;match_fraction&quot;</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">&quot;N/A&quot;</span><span class="p">)</span>
+            <span class="n">report</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">key</span><span class="si">:</span><span class="s2">&gt;30s</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="si">:</span><span class="s2">30s</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">&quot;courier&quot;</span><span class="p">)</span>
+
+        <span class="c1"># Example matches: show first n_examples training indices flagged as stored.</span>
+        <span class="n">rlr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">record_level_results</span>
+        <span class="k">if</span> <span class="n">rlr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">rlr</span><span class="o">.</span><span class="n">individual_risk</span><span class="p">):</span>
+            <span class="n">matched_train_indices</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">risk</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">rlr</span><span class="o">.</span><span class="n">individual_risk</span><span class="p">)</span> <span class="k">if</span> <span class="n">risk</span>
+            <span class="p">]</span>
+            <span class="n">shown</span> <span class="o">=</span> <span class="n">matched_train_indices</span><span class="p">[:</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_examples</span><span class="p">]</span>
+            <span class="n">pdf</span><span class="o">.</span><span class="n">add_page</span><span class="p">()</span>
+            <span class="n">report</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="s2">&quot;Example Matches&quot;</span><span class="p">)</span>
+            <span class="n">report</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
+                <span class="n">pdf</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">&quot;Showing </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">shown</span><span class="p">)</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">matched_train_indices</span><span class="p">)</span><span class="si">}</span><span class="s2"> training &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;record(s) found stored verbatim in the model:&quot;</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">display_i</span><span class="p">,</span> <span class="n">train_idx</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">shown</span><span class="p">):</span>
+                <span class="n">report</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
+                    <span class="n">pdf</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">&quot;  Match </span><span class="si">{</span><span class="n">display_i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: train[</span><span class="si">{</span><span class="n">train_idx</span><span class="si">}</span><span class="s2">]&quot;</span><span class="p">,</span>
+                    <span class="n">font</span><span class="o">=</span><span class="s2">&quot;courier&quot;</span><span class="p">,</span>
+                    <span class="n">font_size</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+                <span class="p">)</span>
+
+        <span class="c1"># Mitigations</span>
+        <span class="n">mitigations</span> <span class="o">=</span> <span class="n">instance_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;mitigations&quot;</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="k">if</span> <span class="n">mitigations</span><span class="p">:</span>
+            <span class="n">pdf</span><span class="o">.</span><span class="n">add_page</span><span class="p">()</span>
+            <span class="n">report</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="s2">&quot;Available Mitigations&quot;</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">mitigation</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mitigations</span><span class="p">):</span>
+                <span class="n">report</span><span class="o">.</span><span class="n">subtitle</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Option </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">report</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="n">mitigation</span><span class="p">)</span>
+
+        <span class="n">pdf</span><span class="o">.</span><span class="n">add_page</span><span class="p">()</span>
+        <span class="n">report</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="s2">&quot;Glossary&quot;</span><span class="p">)</span>
+        <span class="n">report</span><span class="o">.</span><span class="n">_write_dict</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="n">_GLOSSARY</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">pdf</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, GRAIMATTER and SACRO Project Team.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
