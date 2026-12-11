@@ -11,6 +11,7 @@ from sacroml.attacks.factory import run_attacks
 from sacroml.config.attack import prompt_for_attack
 from sacroml.config.target import prompt_for_target
 from sacroml.reporting import convert_report_file
+from sacroml.reporting.report import create_report
 
 
 def _run_convert_report(args: argparse.Namespace) -> int:
@@ -65,14 +66,17 @@ def main() -> None:
 
     subparsers = parser.add_subparsers(dest="cmd", required=True)
 
+    # Run attacks
     run = subparsers.add_parser("run", help="Run attacks from YAML config files")
-
     run.add_argument("target_dir", type=str, help="Directory containing target.yaml")
     run.add_argument("attack_yaml", type=str, help="Attack YAML config")
 
+    # Create target directory interactively
     subparsers.add_parser("gen-target", help="Generate Target YAML config")
+    # Create attack configuration interactively
     subparsers.add_parser("gen-attack", help="Generate Attack YAML config")
 
+    # Convert JSON to new format for report formatting
     convert = subparsers.add_parser(
         "convert-report",
         help="Convert a legacy report.json into the new report format",
@@ -85,6 +89,27 @@ def main() -> None:
         help="Skip JSON schema validation of the converted report",
     )
 
+    # Create a formatted report using the new JSON
+    report = subparsers.add_parser("gen-report", help="Generate a formatted report")
+    report.add_argument(
+        "-o",
+        "--output-dir",
+        type=str,
+        default="outputs",
+        help="Attack output directory",
+    )
+    report.add_argument(
+        "-c", "--config", type=str, default=None, help="Report YAML config"
+    )
+    report.add_argument(
+        "-r",
+        "--report-dir",
+        type=str,
+        default="report",
+        help="Directory to save report",
+    )
+
+    # Execute
     args = parser.parse_args()
 
     if args.cmd == "run":
@@ -98,6 +123,18 @@ def main() -> None:
         prompt_for_attack()
     elif args.cmd == "convert-report":
         sys.exit(_run_convert_report(args))
+    elif args.cmd == "gen-report":
+        # automatically convert the old report
+        report_json = os.path.join(args.output_dir, "report.json")
+        convert_args = argparse.Namespace(
+            input=report_json, output=report_json, no_validate=False
+        )
+        rc = _run_convert_report(convert_args)
+        if rc != 0:
+            sys.exit(rc)
+        create_report(
+            output_dir=args.output_dir, config=args.config, report_dir=args.report_dir
+        )
 
 
 if __name__ == "__main__":  # pragma:no cover
