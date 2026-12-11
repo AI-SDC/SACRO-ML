@@ -1443,8 +1443,7 @@
                 "description": "Uses a fixed threshold to determine membership.",
                 "attack_category": "probabilistic",
                 "key_metrics": [
-                    "AUC",
-                    "TPR"
+                    "AUC"
                 ],
                 "attack_params": {
                     "p_thresh": {
