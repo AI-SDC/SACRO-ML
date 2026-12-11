@@ -124,6 +124,9 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
+# VS Code settings
+.vscode/
+
 # mkdocs documentation
 /site
 
@@ -159,3 +162,6 @@ data/
 examples/notebooks/*.py
 dp_output_pca/
 dp_target_pca/
+
+#vscode
+.vscode/

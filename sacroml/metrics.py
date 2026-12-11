@@ -246,10 +246,10 @@ def get_metrics(
     classified as positives.
     * False alarm rate (FAR), proportion of objects classified as positives \
     that are incorrect, also known as false discovery rate.
-    * True neagative rate (TNR).
+    * True negative rate (TNR).
     * Positive predictive value or precision (PPV).
     * Negative predictive value (NPV).
-    * False neagative rate (FNR).
+    * False negative rate (FNR).
     * Accuracy (ACC).
     * F1 Score - harmonic mean of precision and recall.
     * Advantage.
@@ -298,7 +298,7 @@ def get_metrics(
 
     # Calculate AUC p-val
     metrics["P_HIGHER_AUC"], _ = auc_p_val(
-        metrics["AUC"], y_test.sum(), len(y_test) - y_test.sum()
+        metrics["AUC"], int(y_test.sum()), int(len(y_test) - y_test.sum())
     )
 
     fmax, fmin, fdif, pdif = min_max_disc(y_test, y_pred_proba)
@@ -336,7 +336,7 @@ def get_metrics(
     metrics["tpr"] = tpr
     metrics["roc_thresh"] = roc_thresh
 
-    metrics["n_pos_test_examples"] = y_test.sum()
-    metrics["n_neg_test_examples"] = (1 - y_test).sum()
+    metrics["n_pos_test_examples"] = int(y_test.sum())
+    metrics["n_neg_test_examples"] = int((1 - y_test).sum())
 
     return metrics
