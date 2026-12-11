@@ -46,6 +46,7 @@ dependencies = [
     "dictdiffer",
     "torch",
     "prompt-toolkit",
+    "jsonschema",
 ]
 
 [tool.setuptools.dynamic]
@@ -87,7 +88,11 @@ packages = {find = {exclude = ["docs*", "examples*", "tests*", "user_stories*"]}
 
 [tool.setuptools.package-data]
 "sacroml.safemodel" = ["rules.json"]
-"sacroml.reporting" = ["templates/*.j2"]
+"sacroml.reporting" = [
+    "templates/*.j2",
+    "sacroml_attack_report.schema.json",
+    "catalog_definitions.json",
+]
 
 [tool.ruff]
 indent-width = 4
@@ -175,6 +180,7 @@ docstring-code-line-length = 80
 "sacroml/attacks/structural_attack.py" = ["PLR2004"]
 "sacroml/safemodel/classifiers/new_model_template.py" = ["C901"]
 "examples/attacks/notebooks/*.ipynb" = ["E402"]
+"sacroml/attacks/worst_case_attack.py" = ["ARG004"]
 
 [tool.mypy]
 python_version = "3.11"

@@ -294,10 +294,10 @@ class QMIAAttack(Attack):
         self.metadata["global_metrics"]["AUC_sig"] = (
             f"AUC p-value: {p_val:.4f} (significant: {p_val < self.p_thresh})"
         )
-        self.metadata["global_metrics"]["null_auc_3sd_range"] = [
-            0.5 - 3 * std,
-            0.5 + 3 * std,
-        ]
+
+        self.metadata["global_metrics"]["null_auc_3sd_range"] = (
+            f"{0.5 - 3 * std} -> {0.5 + 3 * std}"
+        )
         self.metadata["global_metrics"]["TPR"] = m["TPR"]
         self.metadata["global_metrics"]["FPR"] = m["FPR"]
         self.metadata["global_metrics"]["Advantage"] = m["Advantage"]

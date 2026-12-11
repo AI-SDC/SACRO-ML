@@ -147,6 +147,7 @@ class ThresholdAttack(Attack):
             "fpr": fpr,
             "tpr": tpr,
             "roc_thresh": roc_thresh,
+            "AUC": round(auc, DP),
         }
 
         global_metrics: dict = {
