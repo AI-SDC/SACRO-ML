@@ -1,17 +1,20 @@
 # Changelog
 
-## Unreleased
+## Version 2.1.0 (Dec 11, 2026)
 
 Changes:
-*   Feat: Add `model_task` (classifier or regressor, etc.) to `Target` and infer it for scikit-learn models ([#488](https://github.com/AI-SDC/SACRO-ML/pull/488))
-*   Feat!: Enable attacks to work with scikit-learn regression models ([#484](https://github.com/AI-SDC/SACRO-ML/pull/484))
-*   Feat: Enable attacks to work with scikit-learn dimension reduction models ([#506](https://github.com/AI-SDC/SACRO-ML/pull/506))
-*   Feat: Add initial support for PyTorch regressors ([#494](https://github.com/AI-SDC/SACRO-ML/pull/494))
-*   Feat: Add `ThresholdAttack`: simple threshold MIA ([#498](https://github.com/AI-SDC/SACRO-ML/pull/498), [#500](https://github.com/AI-SDC/SACRO-ML/pull/500))
-*   Fix: Set `DPSVC` `kernel="rbf"` for Python 3.14 ([#490](https://github.com/AI-SDC/SACRO-ML/pull/490))
+*   Feat(attacks): Add `model_task` (classifier or regressor, etc.) to `Target` and infer it for scikit-learn models ([#488](https://github.com/AI-SDC/SACRO-ML/pull/488))
+*   Feat(attacks)!: Enable attacks to work with scikit-learn regression models ([#484](https://github.com/AI-SDC/SACRO-ML/pull/484))
+*   Feat(attacks): Enable attacks to work with scikit-learn dimension reduction models ([#506](https://github.com/AI-SDC/SACRO-ML/pull/506))
+*   Feat(attacks): Add initial support for PyTorch regressors ([#494](https://github.com/AI-SDC/SACRO-ML/pull/494))
+*   Feat(attacks): Add `ThresholdAttack`: simple threshold MIA ([#498](https://github.com/AI-SDC/SACRO-ML/pull/498), [#500](https://github.com/AI-SDC/SACRO-ML/pull/500))
+*   Refactor(attacks)!: Rename `WorstCaseAttack` as `ClassifierAttack` ([#507](https://github.com/AI-SDC/SACRO-ML/pull/507))
+*   Feat(attacks): Re-add `WorstCaseAttack` as alias of `ClassifierAttack` for backwards compatibility ([#508](https://github.com/AI-SDC/SACRO-ML/pull/508))
+*   Feat(reporting): add report conversion script to new JSON format ([#457](https://github.com/AI-SDC/SACRO-ML/pull/457))
+*   Feat(reporting): add initial reporting module and ROC chart support ([#511](https://github.com/AI-SDC/SACRO-ML/pull/511))
+*   Feat(reporting): add command-line interface `gen-report` w/ auto JSON conversion ([#512](https://github.com/AI-SDC/SACRO-ML/pull/512))
+*   Fix(safemodel): Set `DPSVC` `kernel="rbf"` for Python 3.14 ([#490](https://github.com/AI-SDC/SACRO-ML/pull/490))
 *   Refactor: Remove unnecessary legacy code ([#501](https://github.com/AI-SDC/SACRO-ML/pull/501))
-*   Refactor!: Rename `WorstCaseAttack` as `ClassifierAttack` ([#507](https://github.com/AI-SDC/SACRO-ML/pull/507))
-*   Feat: Re-add `WorstCaseAttack` as alias of `ClassifierAttack` for backwards compatibility ([#508](https://github.com/AI-SDC/SACRO-ML/pull/508))
 *   Docs: Fix various Sphinx issues ([#493](https://github.com/AI-SDC/SACRO-ML/pull/493), [#497](https://github.com/AI-SDC/SACRO-ML/pull/497))
 *   Docs(examples): Reorganise example scripts and notebooks ([#491](https://github.com/AI-SDC/SACRO-ML/pull/491))
 *   Docs(examples): Add PyTorch notebook example ([#485](https://github.com/AI-SDC/SACRO-ML/pull/485))
