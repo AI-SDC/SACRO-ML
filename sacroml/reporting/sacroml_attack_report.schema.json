@@ -182,9 +182,6 @@
                                             "additionalProperties": {
                                                 "oneOf": [
                                                     {
-                                                        "type": "boolean"
-                                                    },
-                                                    {
                                                         "type": "number"
                                                     },
                                                     {
@@ -198,6 +195,9 @@
                                                     },
                                                     {
                                                         "type": "null"
+                                                    },
+                                                    {
+                                                        "type": "boolean"
                                                     }
                                                 ]
                                             }

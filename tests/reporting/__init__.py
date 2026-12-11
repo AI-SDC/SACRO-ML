@@ -1,1 +1,1 @@
-"""Tests for the sacroml.reporting package."""
+"""Tests for the reporting package."""

@@ -1,10 +1,4 @@
-"""Reporting utilities for SACRO-ML attack reports.
-
-This subpackage contains the canonical attack-report JSON schema, a set of
-common catalog definitions, and tooling to convert legacy ``report.json``
-files produced by older SACRO-ML versions into the new nested,
-catalog-enriched report format.
-"""
+"""Reporting package for SACRO-ML."""
 
 from __future__ import annotations
 
@@ -13,8 +7,10 @@ from sacroml.reporting.convert import (
     convert_report,
     convert_report_file,
 )
+from sacroml.reporting.report import Report
 
 __all__ = [
+    "Report",
     "ConversionResult",
     "convert_report",
     "convert_report_file",
