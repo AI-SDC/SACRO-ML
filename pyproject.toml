@@ -8,7 +8,8 @@ dynamic = ["version"]
 description = "Tools for the statistical disclosure control of machine learning models"
 readme = "README.md"
 requires-python = ">=3.11"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 maintainers = [
     {name = "Jim Smith", email = "james.smith@uwe.ac.uk"}
 ]
@@ -24,7 +25,6 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
