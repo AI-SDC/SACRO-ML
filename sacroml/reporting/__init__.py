@@ -9,7 +9,6 @@ from sacroml.reporting.convert import (
 )
 from sacroml.reporting.report import Report
 
-
 __all__ = [
     "Report",
     "ConversionResult",
