@@ -503,6 +503,122 @@
                 ],
                 "notes": "Boolean structural-attack risk flag; True indicates a potential vulnerability."
             },
+            "data_leakage_confirmed": {
+                "label": "Data leakage confirmed",
+                "description": "Whether at least one stored instance matched a training record.",
+                "units": null,
+                "higher_is_better": null,
+                "category": "structural_risk",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": "Matching uses the configured numerical tolerance."
+            },
+            "is_dp_safe": {
+                "label": "Differentially private model variant",
+                "description": "Whether the model is recognised as a differentially private SVC variant.",
+                "units": null,
+                "higher_is_better": null,
+                "category": "metadata",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": null
+            },
+            "is_instance_based": {
+                "label": "Instance-based model",
+                "description": "Whether the model is recognised as an SVM or k-nearest neighbours model.",
+                "units": null,
+                "higher_is_better": null,
+                "category": "metadata",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": null
+            },
+            "match_fraction": {
+                "label": "Match fraction",
+                "description": "The number of matched training records divided by the number of stored instances.",
+                "units": "proportion",
+                "higher_is_better": null,
+                "category": "structural_risk",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [],
+                "notes": "Zero when no stored instances are available."
+            },
+            "mitigations": {
+                "label": "Mitigations",
+                "description": "Suggested mitigations for the detected model type.",
+                "units": null,
+                "higher_is_better": null,
+                "category": "metadata",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": "A list of descriptive strings."
+            },
+            "model_type": {
+                "label": "Model type",
+                "description": "The class name of the assessed model.",
+                "units": null,
+                "higher_is_better": null,
+                "category": "metadata",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": null
+            },
+            "n_checked": {
+                "label": "Number checked",
+                "description": "The number of stored instances checked against the training data.",
+                "units": "instances",
+                "higher_is_better": null,
+                "category": "metadata",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": null
+            },
+            "n_matched": {
+                "label": "Number matched",
+                "description": "The number of training records matched to stored instances.",
+                "units": "records",
+                "higher_is_better": null,
+                "category": "structural_risk",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": null
+            },
+            "n_stored_instances": {
+                "label": "Number of stored instances",
+                "description": "The number of instances extracted from the model.",
+                "units": "instances",
+                "higher_is_better": null,
+                "category": "structural_risk",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": null
+            },
+            "n_training_samples": {
+                "label": "Number of training samples",
+                "description": "The number of training records used for comparison.",
+                "units": "records",
+                "higher_is_better": null,
+                "category": "metadata",
+                "typical_range": null,
+                "allowed_aggregations": [],
+                "notes": null
+            },
+            "storage_fraction": {
+                "label": "Storage fraction",
+                "description": "The number of stored instances divided by the number of training records.",
+                "units": "proportion",
+                "higher_is_better": null,
+                "category": "structural_risk",
+                "typical_range": [
+                    0,
+                    1
+                ],
+                "allowed_aggregations": [],
+                "notes": "Zero when no training records are available."
+            },
             "individual": {
                 "label": "Individual Record Results",
                 "description": "Per-record attack results, such as each record's membership score or risk flags, included when individual reporting is switched on.",
@@ -1004,6 +1120,20 @@
     "parameter_catalog": {
         "version": "params_v1",
         "parameters": {
+            "atol": {
+                "label": "Absolute matching tolerance",
+                "description": "Absolute tolerance used when comparing stored instances with training data.",
+                "parameter_scope": "attack",
+                "value_type": "number",
+                "notes": "The comparison also uses NumPy's relative tolerance."
+            },
+            "n_examples": {
+                "label": "Number of examples",
+                "description": "Maximum number of matching examples shown in the PDF report.",
+                "parameter_scope": "attack",
+                "value_type": "integer",
+                "notes": "Does not limit the recorded per-record matches."
+            },
             "attacks": {
                 "label": "Attacks",
                 "description": "The list of attacks to run against the target model, each with its own configuration.",
@@ -1421,6 +1551,36 @@
                     "report_individual": {
                         "label": "Report individual",
                         "description": "Whether to report individual-instance results."
+                    }
+                }
+            },
+            "Instance-Based Model Attack": {
+                "label": "Instance-Based Model Attack",
+                "description": "Compares instances stored in a model with its training data to identify potential data leakage.",
+                "attack_category": "structural",
+                "key_metrics": [
+                    "match_fraction"
+                ],
+                "attack_params": {
+                    "atol": {
+                        "label": "Absolute matching tolerance",
+                        "description": "Absolute tolerance used when comparing stored instances with training data."
+                    },
+                    "n_examples": {
+                        "label": "Number of examples",
+                        "description": "Maximum number of matching examples shown in the PDF report."
+                    },
+                    "output_dir": {
+                        "label": "Output directory",
+                        "description": "Directory in which attack artefacts are written."
+                    },
+                    "report_individual": {
+                        "label": "Report individual",
+                        "description": "Whether to report individual training-record results."
+                    },
+                    "write_report": {
+                        "label": "Write report",
+                        "description": "Whether to write JSON and PDF reports."
                     }
                 }
             },

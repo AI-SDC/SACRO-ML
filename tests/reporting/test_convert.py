@@ -60,7 +60,7 @@ def test_basic_conversion_structure(basic_result: ConversionResult) -> None:
     ):
         assert catalog in report
     assert set(report["attacks"]) == {
-        "Classifier attack_de2c5fc0-fb0c-4925-ac4d-26662fe7f786",
+        "Classifier Attack_de2c5fc0-fb0c-4925-ac4d-26662fe7f786",
         "LiRA Attack_4e9b5db3-f93f-43dc-9a67-1035a68b892a",
     }
 
@@ -208,6 +208,45 @@ def test_non_dict_instance_logger_becomes_empty() -> None:
 def test_basic_coverage_all_catalogued(basic_result: ConversionResult) -> None:
     """All metrics/params/attacks in the clean fixture are catalogued."""
     assert all(not missing for missing in basic_result.coverage.values())
+
+
+def test_instance_based_attack_entries_are_catalogued() -> None:
+    """Instance-based attack results and parameters are recognised."""
+    instance = {
+        "model_type": "SVC",
+        "is_instance_based": True,
+        "is_dp_safe": False,
+        "n_stored_instances": 5,
+        "n_training_samples": 10,
+        "storage_fraction": 0.5,
+        "n_matched": 4,
+        "n_checked": 5,
+        "match_fraction": 0.8,
+        "data_leakage_confirmed": True,
+        "mitigations": ["Review model release."],
+        "details": None,
+    }
+    legacy = {
+        "Instance-Based Model Attack_x": _experiment(
+            metadata={
+                "attack_name": "Instance-Based Model Attack",
+                "attack_params": {"atol": 1e-8, "n_examples": 5},
+                "global_metrics": {"match_fraction": 0.8},
+            },
+            instances={"instance_0": instance},
+        )
+    }
+
+    result = convert_report(legacy)
+
+    assert all(not missing for missing in result.coverage.values())
+    assert not any("Uncatalogued" in warning for warning in result.warnings)
+    assert (
+        result.report["attacks"]["Instance-Based Model Attack_x"][
+            "attack_experiment_logger"
+        ]["attack_instance_logger"]["instance_0"]
+        == instance
+    )
 
 
 def test_threshold_metric_patterns_preserve_report_names() -> None:
