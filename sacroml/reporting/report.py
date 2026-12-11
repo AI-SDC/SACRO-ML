@@ -29,6 +29,44 @@ from sacroml.reporting.visualisations import ROCPlot
 NON_METRIC_FIELDS = {"details", "arrays_file"}
 
 
+def _write_default_config(path: Path) -> str:
+    """Write a default report config and return the path."""
+    report_config: dict[str, str] = {
+        "author": "Your Name",
+        "project_name": "Example Privacy Report",
+        "project_blurb": "This is a minimal example report.",
+        "recommendations": "Review model performance and privacy trade-offs.",
+    }
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as f:
+        yaml.safe_dump(report_config, f)
+    return str(path)
+
+
+def create_report(output_dir: str, config: str | None, report_dir: str) -> None:
+    """Create a formatted report from attack output JSON and a YAML config."""
+    report_yaml = config or _write_default_config(Path(report_dir) / "report.yaml")
+
+    # Create report
+    report = Report(
+        report_json=os.path.join(output_dir, "report.json"),
+        report_yaml=report_yaml,
+    )
+
+    report.render_visualisations(output_dir)
+
+    output = report.render_report(template_name="report.md.j2", output_dir=report_dir)
+
+    os.makedirs(report_dir, exist_ok=True)
+    out_path = os.path.join(report_dir, "report.md")
+
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(output)
+
+    print(f"Report written to {out_path}")
+
+
 class Report:
     """
     Top-level report orchestrator.

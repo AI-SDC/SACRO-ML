@@ -147,3 +147,42 @@ output/
     └── *.png
 
 ```
+
+
+## Command line interface
+
+Running `sacroml gen-report` with the following optional arguments will also
+generate the formatted report (automatically calling the conversion script to
+format the existing attack `report.json` into the newer JSON format).
+
+| Flag | Default | Description |
+|------|---------|-------------|
+| `-o`, `--output-dir` | `"outputs"` | Attack output directory containing `report.json` |
+| `-c`, `--config` | `None` | Report YAML config. If omitted, a default config is generated in the report directory |
+| `-r`, `--report-dir` | `"report"` | Directory to save the generated report |
+
+### Examples
+
+The following examples assume the train and attack scripts have been run for:
+`/SACRO-ML/examples/attacks/sklearn/classification/cancer`.
+These will create a folder named "report" containing `report.md`.
+
+#### Typical Usage (assuming you have a `report.yaml` created as above)
+
+```
+sacroml gen-report -o output_rf_breast_cancer/ -c report.yaml
+```
+
+#### Default report formatting (if you don't have a `report.yaml`)
+
+This will create a folder named "report" containing `report.md` and `report.yaml` with template entries for the report, which can subsequently be modified.
+
+```
+sacroml gen-report -o output_rf_breast_cancer/
+```
+
+The `report.yaml` can then be edited and the command re-run, specifying the report config.
+
+```
+sacroml gen-report -o output_rf_breast_cancer/ -c report/report.yaml
+```
